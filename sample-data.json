@@ -1,0 +1,252 @@
+{
+  "version": "2026-07-04T12:00:00Z",
+  "updated_at": "2026-07-04T12:00:00Z",
+  "locale_default": "ar",
+  "home": [
+    {
+      "id": "home-map-001",
+      "type": "news",
+      "title": {
+        "ar": "بلاغ وطني هام للمواطنين المغاربة",
+        "fr": "Brief national important pour les citoyens marocains"
+      },
+      "summary": {
+        "ar": "ملخص ذكي لا يتجاوز 150 حرفا يظهر مباشرة داخل بطاقة الخبر مع الحفاظ على وضوح المصدر والوقت الأصلي للنشر.",
+        "fr": "Résumé intelligent limité à 150 caractères avec source vérifiée et heure de publication originale."
+      },
+      "badge": {
+        "ar": "موثوق",
+        "fr": "Vérifié"
+      },
+      "source": "MAP",
+      "source_url": "https://www.mapnews.ma/",
+      "published_at": "2026-07-04T14:15:00+01:00",
+      "display_time": "04 يوليوز - 14:15",
+      "status": "urgent",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "قراءة",
+          "fr": "Lire"
+        },
+        "url": "https://www.mapnews.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      }
+    },
+    {
+      "id": "home-hespress-001",
+      "type": "news",
+      "title": {
+        "ar": "مستجدات وطنية عاجلة من مصدر موثوق",
+        "fr": "Nouveautés nationales urgentes depuis une source fiable"
+      },
+      "summary": {
+        "ar": "بطاقة خبر قابلة للتحديث من GitHub دون الحاجة إلى إصدار جديد في المتاجر.",
+        "fr": "Carte d’actualité pilotée par GitHub sans nouvelle version App Store."
+      },
+      "source": "Hespress",
+      "source_url": "https://www.hespress.com/",
+      "published_at": "2026-07-04T11:30:00+01:00",
+      "display_time": "نُشر اليوم على الساعة 11:30",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح المصدر",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.hespress.com/"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "service-police",
+      "type": "service",
+      "title": {
+        "ar": "الشرطة",
+        "fr": "Police"
+      },
+      "summary": {
+        "ar": "الأمن الوطني داخل المجال الحضري.",
+        "fr": "Police urbaine et sécurité publique."
+      },
+      "badge": "19",
+      "primary_action": {
+        "type": "call",
+        "label": {
+          "ar": "اتصال",
+          "fr": "Appeler"
+        },
+        "phone": "19"
+      }
+    },
+    {
+      "id": "service-prayer-agadir",
+      "type": "service",
+      "title": {
+        "ar": "مواقيت الصلاة — أكادير",
+        "fr": "Horaires de prière — Agadir"
+      },
+      "summary": {
+        "ar": "الفجر 05:00، الظهر 13:30، العصر 17:05، المغرب 20:32، العشاء 21:50.",
+        "fr": "Fajr 05:00, Dhuhr 13:30, Asr 17:05, Maghrib 20:32, Isha 21:50."
+      },
+      "status": "live",
+      "meta": {
+        "Fajr": "05:00",
+        "Dhuhr": "13:30",
+        "Asr": "17:05",
+        "Maghrib": "20:32"
+      }
+    }
+  ],
+  "matches": [
+    {
+      "id": "match-maroc-haiti-2026",
+      "type": "match",
+      "title": {
+        "ar": "المغرب 4 - 2 هايتي",
+        "fr": "Maroc 4 - 2 Haïti"
+      },
+      "summary": {
+        "ar": "نتيجة كأس العالم 2026 مع عدد الأهداف، المرحلة، والملعب كما يوفرها ملف البيانات المركزي.",
+        "fr": "Résultat Coupe du Monde 2026 avec buts, phase et stade fournis par le JSON central."
+      },
+      "badge": {
+        "ar": "كأس العالم 2026",
+        "fr": "Coupe du Monde 2026"
+      },
+      "status": "final",
+      "published_at": "2026-06-24T22:00:00+01:00",
+      "display_time": "24 يونيو - 22:00",
+      "meta": {
+        "score": "4 - 2",
+        "goals_for": 4,
+        "goals_against": 2,
+        "stage": "Group Stage"
+      }
+    },
+    {
+      "id": "match-canada-maroc-2026",
+      "type": "match",
+      "title": {
+        "ar": "كندا ضد المغرب",
+        "fr": "Canada vs Maroc"
+      },
+      "summary": {
+        "ar": "مباراة قادمة يتم تحديثها من GitHub فور توفر النتيجة أو أحداث المباراة.",
+        "fr": "Match à venir mis à jour dès disponibilité du score ou des événements."
+      },
+      "badge": {
+        "ar": "قادمة",
+        "fr": "À venir"
+      },
+      "status": "scheduled",
+      "published_at": "2026-07-04T17:00:00+01:00",
+      "display_time": "04 يوليوز - 17:00",
+      "meta": {
+        "stage": "Round of 16",
+        "venue": "World Cup Stadium"
+      }
+    }
+  ],
+  "holidays": [
+    {
+      "id": "throne-day-2026",
+      "type": "holiday",
+      "title": {
+        "ar": "عيد العرش",
+        "fr": "Fête du Trône"
+      },
+      "summary": {
+        "ar": "30 يوليوز 2026 — مناسبة وطنية رسمية.",
+        "fr": "30 juillet 2026 — fête nationale officielle."
+      },
+      "badge": {
+        "ar": "وطني",
+        "fr": "National"
+      },
+      "published_at": "2026-07-30T00:00:00+01:00",
+      "display_time": "30 يوليوز"
+    }
+  ],
+  "world_clock": [
+    {
+      "id": "clock-morocco",
+      "type": "clock",
+      "title": {
+        "ar": "المغرب — GMT+1",
+        "fr": "Maroc — GMT+1"
+      },
+      "summary": {
+        "ar": "التوقيت الرسمي للمملكة المغربية مع إمكانية تغيير موسمي خلال رمضان.",
+        "fr": "Heure officielle du Royaume du Maroc avec ajustement saisonnier possible."
+      },
+      "badge": "🇲🇦",
+      "meta": {
+        "timezone": "Africa/Casablanca",
+        "offset": "GMT+1"
+      }
+    },
+    {
+      "id": "clock-paris",
+      "type": "clock",
+      "title": {
+        "ar": "باريس",
+        "fr": "Paris"
+      },
+      "summary": {
+        "ar": "توقيت مدينة باريس للجالية المغربية.",
+        "fr": "Heure de Paris pour la diaspora marocaine."
+      },
+      "badge": "🇫🇷",
+      "meta": {
+        "timezone": "Europe/Paris"
+      }
+    }
+  ],
+  "students_hub": [
+    {
+      "id": "master-uiz-ai-2026",
+      "type": "student",
+      "title": {
+        "ar": "ماستر الذكاء الاصطناعي وتحليل البيانات",
+        "fr": "Master Intelligence Artificielle et Data Analytics"
+      },
+      "subtitle": {
+        "ar": "جامعة ابن زهر — أكادير",
+        "fr": "Université Ibn Zohr — Agadir"
+      },
+      "summary": {
+        "ar": "إعلان ماستر جديد مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master avec lien officiel et date limite de candidature."
+      },
+      "badge": {
+        "ar": "مفتوح",
+        "fr": "Ouvert"
+      },
+      "status": "open",
+      "published_at": "2026-07-04T09:00:00+01:00",
+      "display_time": "04 يوليوز - 09:00",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.uiz.ac.ma/"
+      },
+      "meta": {
+        "city": "Agadir",
+        "field": "IT & AI",
+        "deadline": "2026-08-15T23:59:00+01:00"
+      }
+    }
+  ]
+}
