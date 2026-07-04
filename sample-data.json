@@ -1,18 +1,194 @@
 {
+  "$schema": "https://maroc-pulse.app/schemas/server-driven-content.v1.json",
   "version": "2026-07-04T12:00:00Z",
   "updated_at": "2026-07-04T12:00:00Z",
   "locale_default": "ar",
+  "app_config": {
+    "app_name": {
+      "ar": "نبض المغرب",
+      "fr": "Maroc Pulse"
+    },
+    "content_mode": "server_driven_display_layer",
+    "status_bar_style": "light",
+    "default_language": "ar",
+    "supported_languages": [
+      "ar",
+      "fr"
+    ],
+    "default_city": "agadir",
+    "remote_refresh_interval_ms": 60000,
+    "cache_strategy": "aggressive_silent_background_refresh",
+    "offline_mode": "render_last_cached_payload",
+    "processing_policy": {
+      "client_sorting_enabled": false,
+      "client_filtering_enabled": false,
+      "render_order_source": "array_order_from_json",
+      "hidden_items_policy": "client_may_ignore_when_is_visible_false"
+    },
+    "performance": {
+      "list_engine": "flash_list",
+      "estimated_item_size_default": 240,
+      "image_cache_policy": "memory-disk",
+      "prefetch_images": true,
+      "animations": "native_thread"
+    }
+  },
+  "theme": {
+    "theme_id": "moroccan_flag_glass_2026",
+    "primary_color": "#006233",
+    "secondary_color": "#C1272D",
+    "background_color": "#8B0000",
+    "card_background_color": "rgba(30,30,30,0.52)",
+    "text_color": "#FFF9F9",
+    "muted_text_color": "rgba(255,255,255,0.74)",
+    "accent_color": "#19B46B",
+    "warning_color": "#F3D06B",
+    "danger_color": "#FF4B55",
+    "border_color": "rgba(255,255,255,0.12)",
+    "status_bar_style": "light",
+    "canvas": {
+      "type": "moroccan_flag_ambient",
+      "gradient_colors": [
+        "#8B0000",
+        "#C1272D",
+        "#140000"
+      ],
+      "watermark": "moroccan_pentagram_star",
+      "watermark_color": "rgba(25,180,107,0.26)",
+      "glass_intensity": 45,
+      "glass_tint": "dark"
+    },
+    "typography": {
+      "font_family_ar": "system",
+      "font_family_fr": "system",
+      "title_weight": "900",
+      "body_weight": "700",
+      "caption_weight": "900"
+    },
+    "components": {
+      "card_radius": 28,
+      "button_radius": 16,
+      "dock_radius": 35,
+      "card_border_width": 1,
+      "card_shadow_opacity": 0.16
+    }
+  },
+  "section_config": {
+    "home": {
+      "is_visible": true,
+      "layout_type": "masonry_card_grid",
+      "estimated_item_size": 230,
+      "priority_weight": 100,
+      "title": {
+        "ar": "نبض المغرب",
+        "fr": "Pulse du Maroc"
+      },
+      "subtitle": {
+        "ar": "أهم المستجدات الوطنية الموثوقة اليوم.",
+        "fr": "Les points nationaux fiables les plus importants du jour."
+      },
+      "icon_name": "newspaper-outline"
+    },
+    "services": {
+      "is_visible": true,
+      "layout_type": "grid_2x2",
+      "estimated_item_size": 240,
+      "priority_weight": 90,
+      "title": {
+        "ar": "الخدمات الطارئة واليومية",
+        "fr": "Services publics et urgences"
+      },
+      "subtitle": {
+        "ar": "أرقام وخدمات أساسية للمواطن المغربي.",
+        "fr": "Numéros et services essentiels pour le citoyen marocain."
+      },
+      "icon_name": "shield-checkmark-outline"
+    },
+    "matches": {
+      "is_visible": true,
+      "layout_type": "timeline_cards",
+      "estimated_item_size": 260,
+      "priority_weight": 80,
+      "title": {
+        "ar": "أسود الأطلس والنتائج",
+        "fr": "Lions de l’Atlas et résultats"
+      },
+      "subtitle": {
+        "ar": "نتائج ومواعيد المنتخب المغربي كما يوفرها ملف البيانات المركزي.",
+        "fr": "Résultats et calendrier du Maroc fournis par le fichier central."
+      },
+      "icon_name": "trophy-outline"
+    },
+    "holidays": {
+      "is_visible": true,
+      "layout_type": "list_compact",
+      "estimated_item_size": 190,
+      "priority_weight": 60,
+      "title": {
+        "ar": "العطل والمناسبات الوطنية",
+        "fr": "Calendrier marocain"
+      },
+      "subtitle": {
+        "ar": "تواريخ رسمية ومناسبات وطنية ودينية.",
+        "fr": "Dates officielles, fêtes nationales et religieuses."
+      },
+      "icon_name": "calendar-outline"
+    },
+    "world_clock": {
+      "is_visible": true,
+      "layout_type": "clock_grid",
+      "estimated_item_size": 210,
+      "priority_weight": 50,
+      "title": {
+        "ar": "التوقيت المغربي والعالمي",
+        "fr": "Heure marocaine et mondiale"
+      },
+      "subtitle": {
+        "ar": "توقيت المغرب ومدن مرتبطة بالجالية المغربية.",
+        "fr": "Heure du Maroc et villes liées à la diaspora."
+      },
+      "icon_name": "time-outline"
+    },
+    "students_hub": {
+      "is_visible": true,
+      "layout_type": "radar_cards",
+      "estimated_item_size": 280,
+      "priority_weight": 70,
+      "title": {
+        "ar": "رادار الماستر والبوابات الأكاديمية",
+        "fr": "Radar Masters et campus"
+      },
+      "subtitle": {
+        "ar": "إعلانات أكاديمية وروابط التسجيل الرسمية.",
+        "fr": "Annonces académiques et liens officiels de candidature."
+      },
+      "icon_name": "school-outline"
+    }
+  },
   "home": [
     {
       "id": "home-map-001",
       "type": "news",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "card_hero",
+      "icon_name": "newspaper-outline",
+      "image_url": "",
       "title": {
         "ar": "بلاغ وطني هام للمواطنين المغاربة",
         "fr": "Brief national important pour les citoyens marocains"
       },
+      "subtitle": {
+        "ar": "مصدر رسمي موثوق",
+        "fr": "Source officielle vérifiée"
+      },
       "summary": {
         "ar": "ملخص ذكي لا يتجاوز 150 حرفا يظهر مباشرة داخل بطاقة الخبر مع الحفاظ على وضوح المصدر والوقت الأصلي للنشر.",
         "fr": "Résumé intelligent limité à 150 caractères avec source vérifiée et heure de publication originale."
+      },
+      "description": {
+        "ar": "بطاقة وطنية قابلة للتحكم بالكامل من ملف JSON مع الحفاظ على المصدر والوقت الأصلي للنشر.",
+        "fr": "Carte nationale entièrement pilotée par JSON avec conservation de la source et de l’heure de publication originale."
       },
       "badge": {
         "ar": "موثوق",
@@ -22,6 +198,10 @@
       "source_url": "https://www.mapnews.ma/",
       "published_at": "2026-07-04T14:15:00+01:00",
       "display_time": "04 يوليوز - 14:15",
+      "display_time_i18n": {
+        "ar": "04 يوليوز - 14:15",
+        "fr": "04 juillet - 14:15"
+      },
       "status": "urgent",
       "primary_action": {
         "type": "open_url",
@@ -37,23 +217,57 @@
           "ar": "مشاركة",
           "fr": "Partager"
         }
+      },
+      "meta": {
+        "verified": true,
+        "category": "national",
+        "retention_days": 30,
+        "source_rank": 1
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_timestamp_badge": true
       }
     },
     {
       "id": "home-hespress-001",
       "type": "news",
+      "is_visible": true,
+      "priority_weight": 90,
+      "layout_type": "card_standard",
+      "icon_name": "newspaper-outline",
+      "image_url": "",
       "title": {
         "ar": "مستجدات وطنية عاجلة من مصدر موثوق",
         "fr": "Nouveautés nationales urgentes depuis une source fiable"
+      },
+      "subtitle": {
+        "ar": "هسبريس",
+        "fr": "Hespress"
       },
       "summary": {
         "ar": "بطاقة خبر قابلة للتحديث من GitHub دون الحاجة إلى إصدار جديد في المتاجر.",
         "fr": "Carte d’actualité pilotée par GitHub sans nouvelle version App Store."
       },
+      "description": {
+        "ar": "يتم عرض هذا الخبر كما هو وارد في ملف البيانات، مع إمكانية تحديثه مركزيا عبر GitHub.",
+        "fr": "Cette actualité est affichée telle que fournie par le fichier de données et peut être mise à jour via GitHub."
+      },
+      "badge": {
+        "ar": "هسبريس",
+        "fr": "Hespress"
+      },
       "source": "Hespress",
       "source_url": "https://www.hespress.com/",
       "published_at": "2026-07-04T11:30:00+01:00",
       "display_time": "نُشر اليوم على الساعة 11:30",
+      "display_time_i18n": {
+        "ar": "نُشر اليوم على الساعة 11:30",
+        "fr": "Publié aujourd’hui à 11:30"
+      },
+      "status": "new",
       "primary_action": {
         "type": "open_url",
         "label": {
@@ -61,6 +275,25 @@
           "fr": "Ouvrir"
         },
         "url": "https://www.hespress.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "verified": true,
+        "category": "national",
+        "retention_days": 30,
+        "source_rank": 2
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#006233",
+        "glass_intensity": 45,
+        "show_timestamp_badge": true
       }
     }
   ],
@@ -68,15 +301,40 @@
     {
       "id": "service-police",
       "type": "service",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "emergency_button",
+      "icon_name": "call-outline",
+      "image_url": "",
       "title": {
         "ar": "الشرطة",
         "fr": "Police"
+      },
+      "subtitle": {
+        "ar": "الأمن الوطني",
+        "fr": "Sûreté nationale"
       },
       "summary": {
         "ar": "الأمن الوطني داخل المجال الحضري.",
         "fr": "Police urbaine et sécurité publique."
       },
-      "badge": "19",
+      "description": {
+        "ar": "زر اتصال سريع برقم الشرطة 19 داخل المدن والمجال الحضري.",
+        "fr": "Bouton d’appel rapide vers le 19 pour la police urbaine."
+      },
+      "badge": {
+        "ar": "19",
+        "fr": "19"
+      },
+      "source": "Direction Générale de la Sûreté Nationale",
+      "source_url": "https://www.dgsn.gov.ma/",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "متاح 24/7",
+      "display_time_i18n": {
+        "ar": "متاح 24/7",
+        "fr": "Disponible 24/7"
+      },
+      "status": "live",
       "primary_action": {
         "type": "call",
         "label": {
@@ -84,25 +342,96 @@
           "fr": "Appeler"
         },
         "phone": "19"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة الرقم",
+          "fr": "Partager le numéro"
+        }
+      },
+      "meta": {
+        "phone": "19",
+        "availability": "24/7",
+        "category": "emergency",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "small",
+        "accent_color": "#FF4B55",
+        "glass_intensity": 45,
+        "haptic_level": "medium"
       }
     },
     {
       "id": "service-prayer-agadir",
       "type": "service",
+      "is_visible": true,
+      "priority_weight": 90,
+      "layout_type": "utility_card",
+      "icon_name": "moon-outline",
+      "image_url": "",
       "title": {
         "ar": "مواقيت الصلاة — أكادير",
         "fr": "Horaires de prière — Agadir"
+      },
+      "subtitle": {
+        "ar": "أكادير، المغرب",
+        "fr": "Agadir, Maroc"
       },
       "summary": {
         "ar": "الفجر 05:00، الظهر 13:30، العصر 17:05، المغرب 20:32، العشاء 21:50.",
         "fr": "Fajr 05:00, Dhuhr 13:30, Asr 17:05, Maghrib 20:32, Isha 21:50."
       },
+      "description": {
+        "ar": "مواقيت الصلاة اليومية لمدينة أكادير كما يوفرها ملف البيانات المركزي.",
+        "fr": "Horaires quotidiens de prière pour Agadir fournis par le fichier central."
+      },
+      "badge": {
+        "ar": "أكادير",
+        "fr": "Agadir"
+      },
+      "source": "Moroccan Habous Method Profile",
+      "source_url": "https://www.habous.gov.ma/",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_i18n": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
       "status": "live",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "عرض التفاصيل",
+          "fr": "Voir détails"
+        },
+        "url": "marocpulse://services/prayer/agadir"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
       "meta": {
+        "city": "Agadir",
+        "country": "Morocco",
+        "timezone": "Africa/Casablanca",
         "Fajr": "05:00",
         "Dhuhr": "13:30",
         "Asr": "17:05",
-        "Maghrib": "20:32"
+        "Maghrib": "20:32",
+        "Isha": "21:50",
+        "method": "Moroccan Habous",
+        "retention_days": 1
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_countdown": true
       }
     }
   ],
@@ -110,49 +439,137 @@
     {
       "id": "match-maroc-haiti-2026",
       "type": "match",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "match_result_card",
+      "icon_name": "trophy-outline",
+      "image_url": "",
       "title": {
         "ar": "المغرب 4 - 2 هايتي",
         "fr": "Maroc 4 - 2 Haïti"
       },
+      "subtitle": {
+        "ar": "دور المجموعات — كأس العالم 2026",
+        "fr": "Phase de groupes — Coupe du Monde 2026"
+      },
       "summary": {
         "ar": "نتيجة كأس العالم 2026 مع عدد الأهداف، المرحلة، والملعب كما يوفرها ملف البيانات المركزي.",
-        "fr": "Résultat Coupe du Monde 2026 avec buts, phase et stade fournis par le JSON central."
+        "fr": "Résultat Coupe du Monde 2026 avec buts, phase et stade fournis par le fichier central."
+      },
+      "description": {
+        "ar": "بطاقة نتيجة رسمية قابلة للتوسيع لإظهار الأهداف والإحصائيات وأحداث المباراة.",
+        "fr": "Carte de résultat extensible affichant buts, statistiques et événements du match."
       },
       "badge": {
         "ar": "كأس العالم 2026",
         "fr": "Coupe du Monde 2026"
       },
-      "status": "final",
+      "source": "TheSportsDB",
+      "source_url": "https://www.thesportsdb.com/",
       "published_at": "2026-06-24T22:00:00+01:00",
       "display_time": "24 يونيو - 22:00",
+      "display_time_i18n": {
+        "ar": "24 يونيو - 22:00",
+        "fr": "24 juin - 22:00"
+      },
+      "status": "final",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "مصدر المباراة",
+          "fr": "Source match"
+        },
+        "url": "https://www.thesportsdb.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة النتيجة",
+          "fr": "Partager"
+        }
+      },
       "meta": {
         "score": "4 - 2",
+        "home_team": "Morocco",
+        "away_team": "Haiti",
         "goals_for": 4,
         "goals_against": 2,
-        "stage": "Group Stage"
+        "stage": "Group Stage",
+        "competition": "FIFA World Cup 2026",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_scoreboard": true
       }
     },
     {
       "id": "match-canada-maroc-2026",
       "type": "match",
+      "is_visible": true,
+      "priority_weight": 95,
+      "layout_type": "match_upcoming_card",
+      "icon_name": "football-outline",
+      "image_url": "",
       "title": {
         "ar": "كندا ضد المغرب",
         "fr": "Canada vs Maroc"
+      },
+      "subtitle": {
+        "ar": "ثمن النهائي — كأس العالم 2026",
+        "fr": "Huitième de finale — Coupe du Monde 2026"
       },
       "summary": {
         "ar": "مباراة قادمة يتم تحديثها من GitHub فور توفر النتيجة أو أحداث المباراة.",
         "fr": "Match à venir mis à jour dès disponibilité du score ou des événements."
       },
+      "description": {
+        "ar": "يمكن تعديل هذه البطاقة مباشرة من ملف JSON لإضافة النتيجة، الهدافين، أو أحداث المباراة.",
+        "fr": "Cette carte peut être modifiée dans le JSON pour ajouter score, buteurs ou événements."
+      },
       "badge": {
         "ar": "قادمة",
         "fr": "À venir"
       },
-      "status": "scheduled",
+      "source": "TheSportsDB",
+      "source_url": "https://www.thesportsdb.com/",
       "published_at": "2026-07-04T17:00:00+01:00",
       "display_time": "04 يوليوز - 17:00",
+      "display_time_i18n": {
+        "ar": "04 يوليوز - 17:00",
+        "fr": "04 juillet - 17:00"
+      },
+      "status": "scheduled",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "مصدر المباراة",
+          "fr": "Source match"
+        },
+        "url": "https://www.thesportsdb.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
       "meta": {
         "stage": "Round of 16",
-        "venue": "World Cup Stadium"
+        "venue": "World Cup Stadium",
+        "home_team": "Canada",
+        "away_team": "Morocco",
+        "competition": "FIFA World Cup 2026",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#F3D06B",
+        "glass_intensity": 45,
+        "show_countdown": true
       }
     }
   ],
@@ -160,54 +577,197 @@
     {
       "id": "throne-day-2026",
       "type": "holiday",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "image_url": "",
       "title": {
         "ar": "عيد العرش",
         "fr": "Fête du Trône"
+      },
+      "subtitle": {
+        "ar": "مناسبة وطنية رسمية",
+        "fr": "Fête nationale officielle"
       },
       "summary": {
         "ar": "30 يوليوز 2026 — مناسبة وطنية رسمية.",
         "fr": "30 juillet 2026 — fête nationale officielle."
       },
+      "description": {
+        "ar": "عيد وطني رسمي يحتفى به سنويا يوم 30 يوليوز.",
+        "fr": "Fête nationale officielle célébrée chaque année le 30 juillet."
+      },
       "badge": {
         "ar": "وطني",
         "fr": "National"
       },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
       "published_at": "2026-07-30T00:00:00+01:00",
-      "display_time": "30 يوليوز"
+      "display_time": "30 يوليوز",
+      "display_time_i18n": {
+        "ar": "30 يوليوز",
+        "fr": "30 juillet"
+      },
+      "status": "scheduled",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "عرض التقويم",
+          "fr": "Voir calendrier"
+        },
+        "url": "marocpulse://holidays/throne-day-2026"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "holiday_date": "2026-07-30T00:00:00+01:00",
+        "category": "national",
+        "is_paid_holiday": true,
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#F3D06B",
+        "glass_intensity": 45,
+        "show_countdown": true
+      }
     }
   ],
   "world_clock": [
     {
       "id": "clock-morocco",
       "type": "clock",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "clock_primary_card",
+      "icon_name": "time-outline",
+      "image_url": "",
       "title": {
         "ar": "المغرب — GMT+1",
         "fr": "Maroc — GMT+1"
+      },
+      "subtitle": {
+        "ar": "التوقيت الرسمي للمملكة",
+        "fr": "Heure officielle du Royaume"
       },
       "summary": {
         "ar": "التوقيت الرسمي للمملكة المغربية مع إمكانية تغيير موسمي خلال رمضان.",
         "fr": "Heure officielle du Royaume du Maroc avec ajustement saisonnier possible."
       },
-      "badge": "🇲🇦",
+      "description": {
+        "ar": "يعرض هذا العنصر التوقيت الرسمي للمغرب والمنطقة الزمنية Africa/Casablanca.",
+        "fr": "Cet élément affiche l’heure officielle du Maroc et le fuseau Africa/Casablanca."
+      },
+      "badge": {
+        "ar": "🇲🇦",
+        "fr": "🇲🇦"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "GMT+1",
+      "display_time_i18n": {
+        "ar": "GMT+1",
+        "fr": "GMT+1"
+      },
+      "status": "live",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "فتح الساعة",
+          "fr": "Ouvrir horloge"
+        },
+        "url": "marocpulse://world_clock/morocco"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
       "meta": {
         "timezone": "Africa/Casablanca",
-        "offset": "GMT+1"
+        "offset": "GMT+1",
+        "country": "Morocco",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_analog_clock": true
       }
     },
     {
       "id": "clock-paris",
       "type": "clock",
+      "is_visible": true,
+      "priority_weight": 90,
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "image_url": "",
       "title": {
         "ar": "باريس",
         "fr": "Paris"
+      },
+      "subtitle": {
+        "ar": "توقيت فرنسا",
+        "fr": "Heure de France"
       },
       "summary": {
         "ar": "توقيت مدينة باريس للجالية المغربية.",
         "fr": "Heure de Paris pour la diaspora marocaine."
       },
-      "badge": "🇫🇷",
+      "description": {
+        "ar": "عنصر توقيت خاص بمدينة باريس ضمن شبكة المقارنة الزمنية.",
+        "fr": "Élément horaire pour Paris dans la grille de comparaison mondiale."
+      },
+      "badge": {
+        "ar": "🇫🇷",
+        "fr": "🇫🇷"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "Europe/Paris",
+      "display_time_i18n": {
+        "ar": "Europe/Paris",
+        "fr": "Europe/Paris"
+      },
+      "status": "live",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "فتح الساعة",
+          "fr": "Ouvrir horloge"
+        },
+        "url": "marocpulse://world_clock/paris"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
       "meta": {
-        "timezone": "Europe/Paris"
+        "timezone": "Europe/Paris",
+        "country": "France",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#F3D06B",
+        "glass_intensity": 45,
+        "show_analog_clock": true
       }
     }
   ],
@@ -215,6 +775,11 @@
     {
       "id": "master-uiz-ai-2026",
       "type": "student",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "image_url": "",
       "title": {
         "ar": "ماستر الذكاء الاصطناعي وتحليل البيانات",
         "fr": "Master Intelligence Artificielle et Data Analytics"
@@ -225,15 +790,25 @@
       },
       "summary": {
         "ar": "إعلان ماستر جديد مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
-        "fr": "Ouverture de Master avec lien officiel et date limite de candidature."
+        "fr": "Ouverture de Master avec lien officiel de préinscription et date limite de candidature."
+      },
+      "description": {
+        "ar": "بطاقة أكاديمية موجهة للطلاب، تتضمن التخصص، المدينة، المجال، وآخر أجل للترشيح.",
+        "fr": "Carte académique pour étudiants incluant spécialité, ville, domaine et date limite."
       },
       "badge": {
         "ar": "مفتوح",
         "fr": "Ouvert"
       },
-      "status": "open",
+      "source": "Université Ibn Zohr",
+      "source_url": "https://www.uiz.ac.ma/",
       "published_at": "2026-07-04T09:00:00+01:00",
       "display_time": "04 يوليوز - 09:00",
+      "display_time_i18n": {
+        "ar": "04 يوليوز - 09:00",
+        "fr": "04 juillet - 09:00"
+      },
+      "status": "open",
       "primary_action": {
         "type": "apply",
         "label": {
@@ -242,10 +817,26 @@
         },
         "url": "https://www.uiz.ac.ma/"
       },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة الإعلان",
+          "fr": "Partager"
+        }
+      },
       "meta": {
         "city": "Agadir",
         "field": "IT & AI",
-        "deadline": "2026-08-15T23:59:00+01:00"
+        "university": "Ibn Zohr",
+        "faculty": "Université Ibn Zohr",
+        "deadline": "2026-08-15T23:59:00+01:00",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_deadline_countdown": true
       }
     }
   ]
