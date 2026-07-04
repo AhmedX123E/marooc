@@ -1,52 +1,218 @@
 {
-  "version": "2026-07-04T15:45:00Z",
-  "updated_at": "2026-07-04T15:45:00Z",
+  "$schema": "https://maroc-pulse.app/schemas/server-driven-content.v1.json",
+  "version": "2026-07-04T12:00:00Z",
+  "updated_at": "2026-07-04T12:00:00Z",
   "locale_default": "ar",
-  
   "app_config": {
-    "theme": {
-      "primary_color": "#1B4332",
-      "background_color": "#F4F6F8",
-      "card_background_color": "#FFFFFF",
-      "status_bar_style": "dark"
+    "app_name": {
+      "ar": "نبض المغرب",
+      "fr": "Maroc Pulse"
     },
-    "cache_settings": {
-      "ttl_seconds_news": 60,
-      "ttl_seconds_weather": 1800,
-      "ttl_seconds_matches": 30
+    "content_mode": "server_driven_display_layer",
+    "status_bar_style": "light",
+    "default_language": "ar",
+    "supported_languages": [
+      "ar",
+      "fr"
+    ],
+    "default_city": "agadir",
+    "remote_refresh_interval_ms": 60000,
+    "cache_strategy": "aggressive_silent_background_refresh",
+    "offline_mode": "render_last_cached_payload",
+    "processing_policy": {
+      "client_sorting_enabled": false,
+      "client_filtering_enabled": false,
+      "render_order_source": "array_order_from_json",
+      "hidden_items_policy": "client_may_ignore_when_is_visible_false"
+    },
+    "performance": {
+      "list_engine": "flash_list",
+      "estimated_item_size_default": 240,
+      "image_cache_policy": "memory-disk",
+      "prefetch_images": true,
+      "animations": "native_thread"
+    },
+    "client_sort_key": "source_published_at",
+    "client_sort_order": "desc",
+    "default_city_code": "agadir",
+    "respect_server_order": true,
+    "list_engine": "flash_list"
+  },
+  "theme": {
+    "theme_id": "moroccan_flag_glass_2026",
+    "primary_color": "#006233",
+    "secondary_color": "#C1272D",
+    "background_color": "#8B0000",
+    "card_background_color": "rgba(30,30,30,0.52)",
+    "text_color": "#FFF9F9",
+    "muted_text_color": "rgba(255,255,255,0.74)",
+    "accent_color": "#19B46B",
+    "warning_color": "#F3D06B",
+    "danger_color": "#FF4B55",
+    "border_color": "rgba(255,255,255,0.12)",
+    "status_bar_style": "light",
+    "canvas": {
+      "type": "moroccan_flag_ambient",
+      "gradient_colors": [
+        "#8B0000",
+        "#C1272D",
+        "#140000"
+      ],
+      "watermark": "moroccan_pentagram_star",
+      "watermark_color": "rgba(25,180,107,0.26)",
+      "glass_intensity": 45,
+      "glass_tint": "dark"
+    },
+    "typography": {
+      "font_family_ar": "system",
+      "font_family_fr": "system",
+      "title_weight": "900",
+      "body_weight": "700",
+      "caption_weight": "900"
+    },
+    "components": {
+      "card_radius": 28,
+      "button_radius": 16,
+      "dock_radius": 35,
+      "card_border_width": 1,
+      "card_shadow_opacity": 0.16
     }
   },
-
+  "section_config": {
+    "home": {
+      "is_visible": true,
+      "layout_type": "masonry_card_grid",
+      "estimated_item_size": 230,
+      "priority_weight": 100,
+      "title": {
+        "ar": "نبض المغرب",
+        "fr": "Pulse du Maroc"
+      },
+      "subtitle": {
+        "ar": "أهم المستجدات الوطنية الموثوقة اليوم.",
+        "fr": "Les points nationaux fiables les plus importants du jour."
+      },
+      "icon_name": "newspaper-outline"
+    },
+    "services": {
+      "is_visible": true,
+      "layout_type": "grid_2x2",
+      "estimated_item_size": 240,
+      "priority_weight": 90,
+      "title": {
+        "ar": "الخدمات الطارئة واليومية",
+        "fr": "Services publics et urgences"
+      },
+      "subtitle": {
+        "ar": "أرقام وخدمات أساسية للمواطن المغربي.",
+        "fr": "Numéros et services essentiels pour le citoyen marocain."
+      },
+      "icon_name": "shield-checkmark-outline"
+    },
+    "matches": {
+      "is_visible": true,
+      "layout_type": "timeline_cards",
+      "estimated_item_size": 260,
+      "priority_weight": 80,
+      "title": {
+        "ar": "أسود الأطلس والنتائج",
+        "fr": "Lions de l’Atlas et résultats"
+      },
+      "subtitle": {
+        "ar": "نتائج ومواعيد المنتخب المغربي كما يوفرها ملف البيانات المركزي.",
+        "fr": "Résultats et calendrier du Maroc fournis par le fichier central."
+      },
+      "icon_name": "trophy-outline"
+    },
+    "holidays": {
+      "is_visible": true,
+      "layout_type": "list_compact",
+      "estimated_item_size": 190,
+      "priority_weight": 60,
+      "title": {
+        "ar": "العطل والمناسبات الوطنية",
+        "fr": "Calendrier marocain"
+      },
+      "subtitle": {
+        "ar": "تواريخ رسمية ومناسبات وطنية ودينية.",
+        "fr": "Dates officielles, fêtes nationales et religieuses."
+      },
+      "icon_name": "calendar-outline"
+    },
+    "world_clock": {
+      "is_visible": true,
+      "layout_type": "clock_grid",
+      "estimated_item_size": 210,
+      "priority_weight": 50,
+      "title": {
+        "ar": "التوقيت المغربي والعالمي",
+        "fr": "Heure marocaine et mondiale"
+      },
+      "subtitle": {
+        "ar": "توقيت المغرب ومدن مرتبطة بالجالية المغربية.",
+        "fr": "Heure du Maroc et villes liées à la diaspora."
+      },
+      "icon_name": "time-outline"
+    },
+    "students_hub": {
+      "is_visible": true,
+      "layout_type": "radar_cards",
+      "estimated_item_size": 280,
+      "priority_weight": 70,
+      "title": {
+        "ar": "رادار الماستر والبوابات الأكاديمية",
+        "fr": "Radar Masters et campus"
+      },
+      "subtitle": {
+        "ar": "إعلانات أكاديمية وروابط التسجيل الرسمية.",
+        "fr": "Annonces académiques et liens officiels de candidature."
+      },
+      "icon_name": "school-outline"
+    }
+  },
   "home": [
     {
       "id": "home-map-001",
       "type": "news",
-      "layout_type": "card_hero",
       "is_visible": true,
-      "priority_weight": 10,
+      "priority_weight": 100,
+      "layout_type": "card_hero",
+      "icon_name": "newspaper-outline",
+      "image_url": "",
       "title": {
         "ar": "بلاغ وطني هام للمواطنين المغاربة",
         "fr": "Brief national important pour les citoyens marocains"
+      },
+      "subtitle": {
+        "ar": "مصدر رسمي موثوق",
+        "fr": "Source officielle vérifiée"
       },
       "summary": {
         "ar": "ملخص ذكي لا يتجاوز 150 حرفا يظهر مباشرة داخل بطاقة الخبر مع الحفاظ على وضوح المصدر والوقت الأصلي للنشر.",
         "fr": "Résumé intelligent limité à 150 caractères avec source vérifiée et heure de publication originale."
       },
+      "description": {
+        "ar": "بطاقة وطنية قابلة للتحكم بالكامل من ملف JSON مع الحفاظ على المصدر والوقت الأصلي للنشر.",
+        "fr": "Carte nationale entièrement pilotée par JSON avec conservation de la source et de l’heure de publication originale."
+      },
       "badge": {
-        "ar": "عاجل وموثوق",
-        "fr": "Urgent & Vérifié"
+        "ar": "موثوق",
+        "fr": "Vérifié"
       },
       "source": "MAP",
       "source_url": "https://www.mapnews.ma/",
       "published_at": "2026-07-04T14:15:00+01:00",
       "display_time": "04 يوليوز - 14:15",
+      "display_time_i18n": {
+        "ar": "04 يوليوز - 14:15",
+        "fr": "04 juillet - 14:15"
+      },
       "status": "urgent",
-      "image_url": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750",
       "primary_action": {
         "type": "open_url",
         "label": {
-          "ar": "قراءة الآن",
-          "fr": "Lire maintenant"
+          "ar": "قراءة",
+          "fr": "Lire"
         },
         "url": "https://www.mapnews.ma/"
       },
@@ -56,174 +222,2786 @@
           "ar": "مشاركة",
           "fr": "Partager"
         }
+      },
+      "meta": {
+        "verified": true,
+        "category": "national",
+        "retention_days": 30,
+        "source_rank": 1
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_timestamp_badge": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T14:15:00+01:00",
+      "display_time_localized": {
+        "ar": "04 يوليوز - 14:15",
+        "fr": "04 juillet - 14:15"
+      }
+    },
+    {
+      "id": "home-hespress-001",
+      "type": "news",
+      "is_visible": true,
+      "priority_weight": 90,
+      "layout_type": "card_standard",
+      "icon_name": "newspaper-outline",
+      "image_url": "",
+      "title": {
+        "ar": "مستجدات وطنية عاجلة من مصدر موثوق",
+        "fr": "Nouveautés nationales urgentes depuis une source fiable"
+      },
+      "subtitle": {
+        "ar": "هسبريس",
+        "fr": "Hespress"
+      },
+      "summary": {
+        "ar": "بطاقة خبر قابلة للتحديث من GitHub دون الحاجة إلى إصدار جديد في المتاجر.",
+        "fr": "Carte d’actualité pilotée par GitHub sans nouvelle version App Store."
+      },
+      "description": {
+        "ar": "يتم عرض هذا الخبر كما هو وارد في ملف البيانات، مع إمكانية تحديثه مركزيا عبر GitHub.",
+        "fr": "Cette actualité est affichée telle que fournie par le fichier de données et peut être mise à jour via GitHub."
+      },
+      "badge": {
+        "ar": "هسبريس",
+        "fr": "Hespress"
+      },
+      "source": "Hespress",
+      "source_url": "https://www.hespress.com/",
+      "published_at": "2026-07-04T11:30:00+01:00",
+      "display_time": "نُشر اليوم على الساعة 11:30",
+      "display_time_i18n": {
+        "ar": "نُشر اليوم على الساعة 11:30",
+        "fr": "Publié aujourd’hui à 11:30"
+      },
+      "status": "new",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح المصدر",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.hespress.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "verified": true,
+        "category": "national",
+        "retention_days": 30,
+        "source_rank": 2
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#006233",
+        "glass_intensity": 45,
+        "show_timestamp_badge": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T11:30:00+01:00",
+      "display_time_localized": {
+        "ar": "نُشر اليوم على الساعة 11:30",
+        "fr": "Publié aujourd’hui à 11:30"
       }
     }
   ],
-
   "services": [
     {
       "id": "service-police",
       "type": "service",
-      "layout_type": "list_item",
-      "icon_name": "shield-checkmark",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "emergency_button",
+      "icon_name": "call-outline",
+      "image_url": "",
       "title": {
-        "ar": "الشرطة (الأمن الوطني)",
-        "fr": "Police Nationale"
+        "ar": "الشرطة",
+        "fr": "Police"
+      },
+      "subtitle": {
+        "ar": "الأمن الوطني",
+        "fr": "Sûreté nationale"
       },
       "summary": {
-        "ar": "الأمن الوطني داخل المجال الحضري للمملكة.",
+        "ar": "الأمن الوطني داخل المجال الحضري.",
         "fr": "Police urbaine et sécurité publique."
       },
-      "badge": "19",
+      "description": {
+        "ar": "زر اتصال سريع برقم الشرطة 19 داخل المدن والمجال الحضري.",
+        "fr": "Bouton d’appel rapide vers le 19 pour la police urbaine."
+      },
+      "badge": {
+        "ar": "19",
+        "fr": "19"
+      },
+      "source": "Direction Générale de la Sûreté Nationale",
+      "source_url": "https://www.dgsn.gov.ma/",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "متاح 24/7",
+      "display_time_i18n": {
+        "ar": "متاح 24/7",
+        "fr": "Disponible 24/7"
+      },
+      "status": "live",
       "primary_action": {
         "type": "call",
         "label": {
-          "ar": "اتصال سريع",
+          "ar": "اتصال",
           "fr": "Appeler"
         },
         "phone": "19"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة الرقم",
+          "fr": "Partager le numéro"
+        }
+      },
+      "meta": {
+        "phone": "19",
+        "availability": "24/7",
+        "category": "emergency",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "small",
+        "accent_color": "#FF4B55",
+        "glass_intensity": 45,
+        "haptic_level": "medium"
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "display_time_localized": {
+        "ar": "متاح 24/7",
+        "fr": "Disponible 24/7"
       }
     },
     {
-      "id": "prayer-rabat",
-      "type": "prayer_time",
+      "id": "service-prayer-agadir",
+      "type": "service",
+      "is_visible": true,
+      "priority_weight": 90,
+      "layout_type": "utility_card",
+      "icon_name": "moon-outline",
+      "image_url": "",
+      "title": {
+        "ar": "مواقيت الصلاة — أكادير",
+        "fr": "Horaires de prière — Agadir"
+      },
+      "subtitle": {
+        "ar": "أكادير، المغرب",
+        "fr": "Agadir, Maroc"
+      },
+      "summary": {
+        "ar": "الفجر 05:00، الظهر 13:30، العصر 17:05، المغرب 20:32، العشاء 21:50.",
+        "fr": "Fajr 05:00, Dhuhr 13:30, Asr 17:05, Maghrib 20:32, Isha 21:50."
+      },
+      "description": {
+        "ar": "مواقيت الصلاة اليومية لمدينة أكادير كما يوفرها ملف البيانات المركزي.",
+        "fr": "Horaires quotidiens de prière pour Agadir fournis par le fichier central."
+      },
+      "badge": {
+        "ar": "أكادير",
+        "fr": "Agadir"
+      },
+      "source": "Moroccan Habous Method Profile",
+      "source_url": "https://www.habous.gov.ma/",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_i18n": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "عرض التفاصيل",
+          "fr": "Voir détails"
+        },
+        "url": "marocpulse://services/prayer/agadir"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "city": "Agadir",
+        "country": "Morocco",
+        "timezone": "Africa/Casablanca",
+        "Fajr": "05:00",
+        "Dhuhr": "13:30",
+        "Asr": "17:05",
+        "Maghrib": "20:32",
+        "Isha": "21:50",
+        "method": "Moroccan Habous",
+        "retention_days": 1
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_countdown": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      }
+    },
+    {
+      "id": "weather-rabat-live",
+      "type": "weather",
+      "layout_type": "weather_detailed_widget",
+      "icon_name": "sunny-outline",
       "city_code": "rabat",
-      "layout_type": "grid_card",
-      "title": { "ar": "مواقيت الصلاة — الرباط", "fr": "Horaires — Rabat" },
-      "meta": { "Fajr": "04:30", "Dhuhr": "13:20", "Asr": "16:55", "Maghrib": "20:40", "Isha": "22:00" }
+      "title": {
+        "ar": "الطقس — الرباط",
+        "fr": "Météo — Rabat"
+      },
+      "subtitle": {
+        "ar": "الرباط",
+        "fr": "Rabat"
+      },
+      "summary": {
+        "ar": "درجة الحرارة 27.2°C، الرطوبة 61%، الرياح 14.0 كم/س.",
+        "fr": "Température 27.2°C, humidité 61%, vent 14.0 km/h."
+      },
+      "badge": {
+        "ar": "طقس",
+        "fr": "Météo"
+      },
+      "source": "Open-Meteo / DGM indicators",
+      "source_url": "https://open-meteo.com/",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "رُصد اليوم على الساعة 12:00",
+      "display_time_localized": {
+        "ar": "رُصد اليوم على الساعة 12:00",
+        "fr": "Observé aujourd’hui à 12:00"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "rabat",
+        "temperature_c": 27.2,
+        "humidity_percent": 61,
+        "wind_kph": 14.0,
+        "condition_icon": "sunny-outline",
+        "hourly": [
+          {
+            "time": "2026-07-04T13:00:00+01:00",
+            "temperature_c": 27.6,
+            "condition_icon": "sunny-outline"
+          },
+          {
+            "time": "2026-07-04T14:00:00+01:00",
+            "temperature_c": 28.0,
+            "condition_icon": "sunny-outline"
+          }
+        ]
+      },
+      "is_visible": true,
+      "priority_weight": 0,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://open-meteo.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
     },
     {
-      "id": "prayer-casablanca",
-      "type": "prayer_time",
+      "id": "weather-casablanca-live",
+      "type": "weather",
+      "layout_type": "weather_detailed_widget",
+      "icon_name": "partly-sunny-outline",
       "city_code": "casablanca",
-      "layout_type": "grid_card",
-      "title": { "ar": "مواقيت الصلاة — الدار البيضاء", "fr": "Horaires — Casablanca" },
-      "meta": { "Fajr": "04:35", "Dhuhr": "13:25", "Asr": "16:58", "Maghrib": "20:42", "Isha": "22:02" }
+      "title": {
+        "ar": "الطقس — الدار البيضاء",
+        "fr": "Météo — Casablanca"
+      },
+      "subtitle": {
+        "ar": "الدار البيضاء",
+        "fr": "Casablanca"
+      },
+      "summary": {
+        "ar": "درجة الحرارة 25.6°C، الرطوبة 70%، الرياح 19.2 كم/س.",
+        "fr": "Température 25.6°C, humidité 70%, vent 19.2 km/h."
+      },
+      "badge": {
+        "ar": "طقس",
+        "fr": "Météo"
+      },
+      "source": "Open-Meteo / DGM indicators",
+      "source_url": "https://open-meteo.com/",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "رُصد اليوم على الساعة 12:00",
+      "display_time_localized": {
+        "ar": "رُصد اليوم على الساعة 12:00",
+        "fr": "Observé aujourd’hui à 12:00"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "casablanca",
+        "temperature_c": 25.6,
+        "humidity_percent": 70,
+        "wind_kph": 19.2,
+        "condition_icon": "partly-sunny-outline",
+        "hourly": [
+          {
+            "time": "2026-07-04T13:00:00+01:00",
+            "temperature_c": 26.0,
+            "condition_icon": "partly-sunny-outline"
+          },
+          {
+            "time": "2026-07-04T14:00:00+01:00",
+            "temperature_c": 26.4,
+            "condition_icon": "partly-sunny-outline"
+          }
+        ]
+      },
+      "is_visible": true,
+      "priority_weight": -1,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://open-meteo.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
     },
     {
-      "id": "prayer-marrakesh",
-      "type": "prayer_time",
+      "id": "weather-marrakesh-live",
+      "type": "weather",
+      "layout_type": "weather_detailed_widget",
+      "icon_name": "sunny-outline",
       "city_code": "marrakesh",
-      "layout_type": "grid_card",
-      "title": { "ar": "مواقيت الصلاة — مراكش", "fr": "Horaires — Marrakech" },
-      "meta": { "Fajr": "04:42", "Dhuhr": "13:28", "Asr": "17:01", "Maghrib": "20:39", "Isha": "21:58" }
+      "title": {
+        "ar": "الطقس — مراكش",
+        "fr": "Météo — Marrakech"
+      },
+      "subtitle": {
+        "ar": "مراكش",
+        "fr": "Marrakech"
+      },
+      "summary": {
+        "ar": "درجة الحرارة 36.4°C، الرطوبة 28%، الرياح 11.6 كم/س.",
+        "fr": "Température 36.4°C, humidité 28%, vent 11.6 km/h."
+      },
+      "badge": {
+        "ar": "طقس",
+        "fr": "Météo"
+      },
+      "source": "Open-Meteo / DGM indicators",
+      "source_url": "https://open-meteo.com/",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "رُصد اليوم على الساعة 12:00",
+      "display_time_localized": {
+        "ar": "رُصد اليوم على الساعة 12:00",
+        "fr": "Observé aujourd’hui à 12:00"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "marrakesh",
+        "temperature_c": 36.4,
+        "humidity_percent": 28,
+        "wind_kph": 11.6,
+        "condition_icon": "sunny-outline",
+        "hourly": [
+          {
+            "time": "2026-07-04T13:00:00+01:00",
+            "temperature_c": 36.8,
+            "condition_icon": "sunny-outline"
+          },
+          {
+            "time": "2026-07-04T14:00:00+01:00",
+            "temperature_c": 37.2,
+            "condition_icon": "sunny-outline"
+          }
+        ]
+      },
+      "is_visible": true,
+      "priority_weight": -2,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://open-meteo.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
     },
     {
-      "id": "prayer-agadir",
-      "type": "prayer_time",
+      "id": "weather-agadir-live",
+      "type": "weather",
+      "layout_type": "weather_detailed_widget",
+      "icon_name": "partly-sunny-outline",
       "city_code": "agadir",
-      "layout_type": "grid_card",
-      "title": { "ar": "مواقيت الصلاة — أكادير", "fr": "Horaires — Agadir" },
-      "meta": { "Fajr": "05:00", "Dhuhr": "13:30", "Asr": "17:05", "Maghrib": "20:32", "Isha": "21:50" }
+      "title": {
+        "ar": "الطقس — أكادير",
+        "fr": "Météo — Agadir"
+      },
+      "subtitle": {
+        "ar": "أكادير",
+        "fr": "Agadir"
+      },
+      "summary": {
+        "ar": "درجة الحرارة 24.7°C، الرطوبة 68%، الرياح 18.4 كم/س.",
+        "fr": "Température 24.7°C, humidité 68%, vent 18.4 km/h."
+      },
+      "badge": {
+        "ar": "طقس",
+        "fr": "Météo"
+      },
+      "source": "Open-Meteo / DGM indicators",
+      "source_url": "https://open-meteo.com/",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "رُصد اليوم على الساعة 12:00",
+      "display_time_localized": {
+        "ar": "رُصد اليوم على الساعة 12:00",
+        "fr": "Observé aujourd’hui à 12:00"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "agadir",
+        "temperature_c": 24.7,
+        "humidity_percent": 68,
+        "wind_kph": 18.4,
+        "condition_icon": "partly-sunny-outline",
+        "hourly": [
+          {
+            "time": "2026-07-04T13:00:00+01:00",
+            "temperature_c": 25.1,
+            "condition_icon": "partly-sunny-outline"
+          },
+          {
+            "time": "2026-07-04T14:00:00+01:00",
+            "temperature_c": 25.5,
+            "condition_icon": "partly-sunny-outline"
+          }
+        ]
+      },
+      "is_visible": true,
+      "priority_weight": -3,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://open-meteo.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
     },
     {
-      "id": "prayer-oujda",
-      "type": "prayer_time",
+      "id": "weather-oujda-live",
+      "type": "weather",
+      "layout_type": "weather_detailed_widget",
+      "icon_name": "sunny-outline",
       "city_code": "oujda",
-      "layout_type": "grid_card",
-      "title": { "ar": "مواقيت الصلاة — وجدة", "fr": "Horaires — Oujda" },
-      "meta": { "Fajr": "04:12", "Dhuhr": "13:02", "Asr": "16:40", "Maghrib": "20:22", "Isha": "21:45" }
+      "title": {
+        "ar": "الطقس — وجدة",
+        "fr": "Météo — Oujda"
+      },
+      "subtitle": {
+        "ar": "وجدة",
+        "fr": "Oujda"
+      },
+      "summary": {
+        "ar": "درجة الحرارة 33.1°C، الرطوبة 32%، الرياح 21.0 كم/س.",
+        "fr": "Température 33.1°C, humidité 32%, vent 21.0 km/h."
+      },
+      "badge": {
+        "ar": "طقس",
+        "fr": "Météo"
+      },
+      "source": "Open-Meteo / DGM indicators",
+      "source_url": "https://open-meteo.com/",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "رُصد اليوم على الساعة 12:00",
+      "display_time_localized": {
+        "ar": "رُصد اليوم على الساعة 12:00",
+        "fr": "Observé aujourd’hui à 12:00"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "oujda",
+        "temperature_c": 33.1,
+        "humidity_percent": 32,
+        "wind_kph": 21.0,
+        "condition_icon": "sunny-outline",
+        "hourly": [
+          {
+            "time": "2026-07-04T13:00:00+01:00",
+            "temperature_c": 33.5,
+            "condition_icon": "sunny-outline"
+          },
+          {
+            "time": "2026-07-04T14:00:00+01:00",
+            "temperature_c": 33.9,
+            "condition_icon": "sunny-outline"
+          }
+        ]
+      },
+      "is_visible": true,
+      "priority_weight": -4,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://open-meteo.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "weather-dakhla-live",
+      "type": "weather",
+      "layout_type": "weather_detailed_widget",
+      "icon_name": "wind-outline",
+      "city_code": "dakhla",
+      "title": {
+        "ar": "الطقس — الداخلة",
+        "fr": "Météo — Dakhla"
+      },
+      "subtitle": {
+        "ar": "الداخلة",
+        "fr": "Dakhla"
+      },
+      "summary": {
+        "ar": "درجة الحرارة 23.3°C، الرطوبة 72%، الرياح 31.5 كم/س.",
+        "fr": "Température 23.3°C, humidité 72%, vent 31.5 km/h."
+      },
+      "badge": {
+        "ar": "طقس",
+        "fr": "Météo"
+      },
+      "source": "Open-Meteo / DGM indicators",
+      "source_url": "https://open-meteo.com/",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "رُصد اليوم على الساعة 12:00",
+      "display_time_localized": {
+        "ar": "رُصد اليوم على الساعة 12:00",
+        "fr": "Observé aujourd’hui à 12:00"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "dakhla",
+        "temperature_c": 23.3,
+        "humidity_percent": 72,
+        "wind_kph": 31.5,
+        "condition_icon": "wind-outline",
+        "hourly": [
+          {
+            "time": "2026-07-04T13:00:00+01:00",
+            "temperature_c": 23.7,
+            "condition_icon": "wind-outline"
+          },
+          {
+            "time": "2026-07-04T14:00:00+01:00",
+            "temperature_c": 24.1,
+            "condition_icon": "wind-outline"
+          }
+        ]
+      },
+      "is_visible": true,
+      "priority_weight": -5,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://open-meteo.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "prayer-rabat-20260704",
+      "type": "prayer_times",
+      "layout_type": "prayer_times_widget",
+      "icon_name": "moon-outline",
+      "city_code": "rabat",
+      "title": {
+        "ar": "مواقيت الصلاة — الرباط",
+        "fr": "Horaires de prière — Rabat"
+      },
+      "subtitle": {
+        "ar": "الرباط",
+        "fr": "Rabat"
+      },
+      "summary": {
+        "ar": "الفجر 04:55، الظهر 13:32، العصر 17:08، المغرب 20:36، العشاء 21:58.",
+        "fr": "Fajr 04:55, Dhuhr 13:32, Asr 17:08, Maghrib 20:36, Isha 21:58."
+      },
+      "badge": {
+        "ar": "الصلاة",
+        "fr": "Prière"
+      },
+      "source": "Moroccan Habous Method",
+      "source_url": "https://www.habous.gov.ma/",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "rabat",
+        "date": "2026-07-04",
+        "method": "moroccan_habous",
+        "sync_key": "rabat-2026-07-04-habous",
+        "fajr": "04:55",
+        "sunrise": "06:25",
+        "dhuhr": "13:32",
+        "asr": "17:08",
+        "maghrib": "20:36",
+        "isha": "21:58"
+      },
+      "is_visible": true,
+      "priority_weight": -100,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.habous.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "prayer-casablanca-20260704",
+      "type": "prayer_times",
+      "layout_type": "prayer_times_widget",
+      "icon_name": "moon-outline",
+      "city_code": "casablanca",
+      "title": {
+        "ar": "مواقيت الصلاة — الدار البيضاء",
+        "fr": "Horaires de prière — Casablanca"
+      },
+      "subtitle": {
+        "ar": "الدار البيضاء",
+        "fr": "Casablanca"
+      },
+      "summary": {
+        "ar": "الفجر 04:58، الظهر 13:35، العصر 17:10، المغرب 20:38، العشاء 22:00.",
+        "fr": "Fajr 04:58, Dhuhr 13:35, Asr 17:10, Maghrib 20:38, Isha 22:00."
+      },
+      "badge": {
+        "ar": "الصلاة",
+        "fr": "Prière"
+      },
+      "source": "Moroccan Habous Method",
+      "source_url": "https://www.habous.gov.ma/",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "casablanca",
+        "date": "2026-07-04",
+        "method": "moroccan_habous",
+        "sync_key": "casablanca-2026-07-04-habous",
+        "fajr": "04:58",
+        "sunrise": "06:28",
+        "dhuhr": "13:35",
+        "asr": "17:10",
+        "maghrib": "20:38",
+        "isha": "22:00"
+      },
+      "is_visible": true,
+      "priority_weight": -101,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.habous.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "prayer-marrakesh-20260704",
+      "type": "prayer_times",
+      "layout_type": "prayer_times_widget",
+      "icon_name": "moon-outline",
+      "city_code": "marrakesh",
+      "title": {
+        "ar": "مواقيت الصلاة — مراكش",
+        "fr": "Horaires de prière — Marrakech"
+      },
+      "subtitle": {
+        "ar": "مراكش",
+        "fr": "Marrakech"
+      },
+      "summary": {
+        "ar": "الفجر 04:52، الظهر 13:31، العصر 17:07، المغرب 20:31، العشاء 21:52.",
+        "fr": "Fajr 04:52, Dhuhr 13:31, Asr 17:07, Maghrib 20:31, Isha 21:52."
+      },
+      "badge": {
+        "ar": "الصلاة",
+        "fr": "Prière"
+      },
+      "source": "Moroccan Habous Method",
+      "source_url": "https://www.habous.gov.ma/",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "marrakesh",
+        "date": "2026-07-04",
+        "method": "moroccan_habous",
+        "sync_key": "marrakesh-2026-07-04-habous",
+        "fajr": "04:52",
+        "sunrise": "06:22",
+        "dhuhr": "13:31",
+        "asr": "17:07",
+        "maghrib": "20:31",
+        "isha": "21:52"
+      },
+      "is_visible": true,
+      "priority_weight": -102,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.habous.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "prayer-agadir-20260704",
+      "type": "prayer_times",
+      "layout_type": "prayer_times_widget",
+      "icon_name": "moon-outline",
+      "city_code": "agadir",
+      "title": {
+        "ar": "مواقيت الصلاة — أكادير",
+        "fr": "Horaires de prière — Agadir"
+      },
+      "subtitle": {
+        "ar": "أكادير",
+        "fr": "Agadir"
+      },
+      "summary": {
+        "ar": "الفجر 05:00، الظهر 13:30، العصر 17:05، المغرب 20:32، العشاء 21:50.",
+        "fr": "Fajr 05:00, Dhuhr 13:30, Asr 17:05, Maghrib 20:32, Isha 21:50."
+      },
+      "badge": {
+        "ar": "الصلاة",
+        "fr": "Prière"
+      },
+      "source": "Moroccan Habous Method",
+      "source_url": "https://www.habous.gov.ma/",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "agadir",
+        "date": "2026-07-04",
+        "method": "moroccan_habous",
+        "sync_key": "agadir-2026-07-04-habous",
+        "fajr": "05:00",
+        "sunrise": "06:30",
+        "dhuhr": "13:30",
+        "asr": "17:05",
+        "maghrib": "20:32",
+        "isha": "21:50"
+      },
+      "is_visible": true,
+      "priority_weight": -103,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.habous.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "prayer-oujda-20260704",
+      "type": "prayer_times",
+      "layout_type": "prayer_times_widget",
+      "icon_name": "moon-outline",
+      "city_code": "oujda",
+      "title": {
+        "ar": "مواقيت الصلاة — وجدة",
+        "fr": "Horaires de prière — Oujda"
+      },
+      "subtitle": {
+        "ar": "وجدة",
+        "fr": "Oujda"
+      },
+      "summary": {
+        "ar": "الفجر 04:36، الظهر 13:14، العصر 16:53، المغرب 20:17، العشاء 21:41.",
+        "fr": "Fajr 04:36, Dhuhr 13:14, Asr 16:53, Maghrib 20:17, Isha 21:41."
+      },
+      "badge": {
+        "ar": "الصلاة",
+        "fr": "Prière"
+      },
+      "source": "Moroccan Habous Method",
+      "source_url": "https://www.habous.gov.ma/",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "oujda",
+        "date": "2026-07-04",
+        "method": "moroccan_habous",
+        "sync_key": "oujda-2026-07-04-habous",
+        "fajr": "04:36",
+        "sunrise": "06:08",
+        "dhuhr": "13:14",
+        "asr": "16:53",
+        "maghrib": "20:17",
+        "isha": "21:41"
+      },
+      "is_visible": true,
+      "priority_weight": -104,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.habous.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "prayer-dakhla-20260704",
+      "type": "prayer_times",
+      "layout_type": "prayer_times_widget",
+      "icon_name": "moon-outline",
+      "city_code": "dakhla",
+      "title": {
+        "ar": "مواقيت الصلاة — الداخلة",
+        "fr": "Horaires de prière — Dakhla"
+      },
+      "subtitle": {
+        "ar": "الداخلة",
+        "fr": "Dakhla"
+      },
+      "summary": {
+        "ar": "الفجر 05:26، الظهر 13:48، العصر 17:14، المغرب 20:31، العشاء 21:48.",
+        "fr": "Fajr 05:26, Dhuhr 13:48, Asr 17:14, Maghrib 20:31, Isha 21:48."
+      },
+      "badge": {
+        "ar": "الصلاة",
+        "fr": "Prière"
+      },
+      "source": "Moroccan Habous Method",
+      "source_url": "https://www.habous.gov.ma/",
+      "source_published_at": "2026-07-04T00:00:00+01:00",
+      "published_at": "2026-07-04T00:00:00+01:00",
+      "display_time": "04 يوليوز 2026",
+      "display_time_localized": {
+        "ar": "04 يوليوز 2026",
+        "fr": "04 juillet 2026"
+      },
+      "status": "live",
+      "meta": {
+        "city_code": "dakhla",
+        "date": "2026-07-04",
+        "method": "moroccan_habous",
+        "sync_key": "dakhla-2026-07-04-habous",
+        "fajr": "05:26",
+        "sunrise": "06:51",
+        "dhuhr": "13:48",
+        "asr": "17:14",
+        "maghrib": "20:31",
+        "isha": "21:48"
+      },
+      "is_visible": true,
+      "priority_weight": -105,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.habous.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
     }
   ],
-
   "matches": [
     {
       "id": "match-maroc-haiti-2026",
       "type": "match",
-      "layout_type": "scoreboard",
       "is_visible": true,
-      "title": { "ar": "المغرب 4 - 2 هايتي", "fr": "Maroc 4 - 2 Haïti" },
-      "summary": { "ar": "نتيجة كأس العالم 2026 الرسمية للمنتخب الوطني.", "fr": "Résultat mondial de l'équipe nationale." },
-      "badge": { "ar": "انتهت", "fr": "Final" },
-      "status": "final",
-      "meta": { "score": "4 - 2", "stage": "Group Stage", "home_team_icon": "https://flagcdn.com/w80/ma.png", "away_team_icon": "https://flagcdn.com/w80/ht.png" }
-    }
-  ],
-
-  "students_hub": [
-    {
-      "id": "master-all-morocco",
-      "type": "student",
-      "layout_type": "card_academic",
-      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "match_result_card",
+      "icon_name": "trophy-outline",
+      "image_url": "",
       "title": {
-        "ar": "منصة التوجيه والتسجيل في الماستر والإجازة",
-        "fr": "Portail National Master & Licence"
+        "ar": "المغرب 4 - 2 هايتي",
+        "fr": "Maroc 4 - 2 Haïti"
       },
       "subtitle": {
-        "ar": "جميع الجامعات المغربية (ابن زهر، محمد الخامس، القاضي عياض...)",
-        "fr": "Toutes les universités marocaines"
+        "ar": "دور المجموعات — كأس العالم 2026",
+        "fr": "Phase de groupes — Coupe du Monde 2026"
       },
       "summary": {
-        "ar": "متابعة شاملة لمواعيد مباريات التعليم، ومباريات الماستر في كل كليات العلوم والحقوق والآداب بالمملكة.",
-        "fr": "Suivi complet des concours nationaux et des inscriptions Master."
+        "ar": "نتيجة كأس العالم 2026 مع عدد الأهداف، المرحلة، والملعب كما يوفرها ملف البيانات المركزي.",
+        "fr": "Résultat Coupe du Monde 2026 avec buts, phase et stade fournis par le fichier central."
       },
-      "badge": { "ar": "تحديث مستمر", "fr": "Live Info" },
+      "description": {
+        "ar": "بطاقة نتيجة رسمية قابلة للتوسيع لإظهار الأهداف والإحصائيات وأحداث المباراة.",
+        "fr": "Carte de résultat extensible affichant buts, statistiques et événements du match."
+      },
+      "badge": {
+        "ar": "كأس العالم 2026",
+        "fr": "Coupe du Monde 2026"
+      },
+      "source": "TheSportsDB",
+      "source_url": "https://www.thesportsdb.com/",
+      "published_at": "2026-06-24T22:00:00+01:00",
+      "display_time": "24 يونيو - 22:00",
+      "display_time_i18n": {
+        "ar": "24 يونيو - 22:00",
+        "fr": "24 juin - 22:00"
+      },
+      "status": "final",
       "primary_action": {
         "type": "open_url",
-        "label": { "ar": "تصفح الإعلانات الوطني", "fr": "Consulter" },
-        "url": "https://www.enssup.gov.ma/"
+        "label": {
+          "ar": "مصدر المباراة",
+          "fr": "Source match"
+        },
+        "url": "https://www.thesportsdb.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة النتيجة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "score": "4 - 2",
+        "home_team": "Morocco",
+        "away_team": "Haiti",
+        "goals_for": 4,
+        "goals_against": 2,
+        "stage": "Group Stage",
+        "competition": "FIFA World Cup 2026",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_scoreboard": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-06-24T22:00:00+01:00",
+      "display_time_localized": {
+        "ar": "24 يونيو - 22:00",
+        "fr": "24 juin - 22:00"
+      }
+    },
+    {
+      "id": "match-canada-maroc-2026",
+      "type": "match",
+      "is_visible": true,
+      "priority_weight": 95,
+      "layout_type": "match_upcoming_card",
+      "icon_name": "football-outline",
+      "image_url": "",
+      "title": {
+        "ar": "كندا ضد المغرب",
+        "fr": "Canada vs Maroc"
+      },
+      "subtitle": {
+        "ar": "ثمن النهائي — كأس العالم 2026",
+        "fr": "Huitième de finale — Coupe du Monde 2026"
+      },
+      "summary": {
+        "ar": "مباراة قادمة يتم تحديثها من GitHub فور توفر النتيجة أو أحداث المباراة.",
+        "fr": "Match à venir mis à jour dès disponibilité du score ou des événements."
+      },
+      "description": {
+        "ar": "يمكن تعديل هذه البطاقة مباشرة من ملف JSON لإضافة النتيجة، الهدافين، أو أحداث المباراة.",
+        "fr": "Cette carte peut être modifiée dans le JSON pour ajouter score, buteurs ou événements."
+      },
+      "badge": {
+        "ar": "قادمة",
+        "fr": "À venir"
+      },
+      "source": "TheSportsDB",
+      "source_url": "https://www.thesportsdb.com/",
+      "published_at": "2026-07-04T17:00:00+01:00",
+      "display_time": "04 يوليوز - 17:00",
+      "display_time_i18n": {
+        "ar": "04 يوليوز - 17:00",
+        "fr": "04 juillet - 17:00"
+      },
+      "status": "scheduled",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "مصدر المباراة",
+          "fr": "Source match"
+        },
+        "url": "https://www.thesportsdb.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "stage": "Round of 16",
+        "venue": "World Cup Stadium",
+        "home_team": "Canada",
+        "away_team": "Morocco",
+        "competition": "FIFA World Cup 2026",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#F3D06B",
+        "glass_intensity": 45,
+        "show_countdown": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T17:00:00+01:00",
+      "display_time_localized": {
+        "ar": "04 يوليوز - 17:00",
+        "fr": "04 juillet - 17:00"
+      }
+    },
+    {
+      "id": "match-brazil-maroc-2026",
+      "type": "match",
+      "layout_type": "match_result_card",
+      "icon_name": "trophy-outline",
+      "title": {
+        "ar": "البرازيل 1 - 1 المغرب",
+        "fr": "Brésil 1 - 1 Maroc"
+      },
+      "summary": {
+        "ar": "تحديث رياضي مباشر قابل للإدارة من الخادم.",
+        "fr": "Mise à jour sportive pilotée côté serveur."
+      },
+      "badge": {
+        "ar": "final",
+        "fr": "final"
+      },
+      "source": "Sports Data Provider",
+      "source_url": "https://www.thesportsdb.com/",
+      "source_published_at": "2026-06-13T22:00:00+01:00",
+      "published_at": "2026-06-13T22:00:00+01:00",
+      "display_time": "13 يونيو - 22:00",
+      "display_time_localized": {
+        "ar": "13 يونيو - 22:00",
+        "fr": "13 juin - 22:00"
+      },
+      "status": "final",
+      "meta": {
+        "score": "1 - 1",
+        "competition": "FIFA World Cup 2026",
+        "stage": "Group Stage",
+        "home_team": "Brazil",
+        "away_team": "Morocco",
+        "goals_for": 1,
+        "goals_against": 1,
+        "match_minute": "FT"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.thesportsdb.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "botola-wac-rca-20260704",
+      "type": "match",
+      "layout_type": "match_result_card",
+      "icon_name": "trophy-outline",
+      "title": {
+        "ar": "الوداد ضد الرجاء",
+        "fr": "WAC vs RCA"
+      },
+      "summary": {
+        "ar": "تحديث رياضي مباشر قابل للإدارة من الخادم.",
+        "fr": "Mise à jour sportive pilotée côté serveur."
+      },
+      "badge": {
+        "ar": "scheduled",
+        "fr": "scheduled"
+      },
+      "source": "Sports Data Provider",
+      "source_url": "https://www.thesportsdb.com/",
+      "source_published_at": "2026-07-04T20:00:00+01:00",
+      "published_at": "2026-07-04T20:00:00+01:00",
+      "display_time": "04 يوليوز - 20:00",
+      "display_time_localized": {
+        "ar": "04 يوليوز - 20:00",
+        "fr": "04 juillet - 20:00"
+      },
+      "status": "scheduled",
+      "meta": {
+        "score": "vs",
+        "competition": "Botola Pro Inwi",
+        "stage": "Regular Season",
+        "home_team": "WAC",
+        "away_team": "RCA",
+        "match_minute": "scheduled"
+      },
+      "is_visible": true,
+      "priority_weight": 49,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.thesportsdb.com/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
       }
     }
   ],
-
-  "time_and_weather": [
-    {
-      "id": "weather-rabat",
-      "type": "weather",
-      "city_code": "rabat",
-      "layout_type": "weather_widget",
-      "title": { "ar": "الطقس في العاصمة الرباط", "fr": "Météo — Rabat" },
-      "badge": "🌤️ غائم جزئياً",
-      "meta": { "temperature": "23°C", "humidity": "65%", "city": "Rabat", "condition_icon": "partly_cloudy" }
-    },
-    {
-      "id": "weather-casablanca",
-      "type": "weather",
-      "city_code": "casablanca",
-      "layout_type": "weather_widget",
-      "title": { "ar": "الطقس في الدار البيضاء", "fr": "Météo — Casablanca" },
-      "badge": "🌫️ ضباب خفيف",
-      "meta": { "temperature": "24°C", "humidity": "70%", "city": "Casablanca", "condition_icon": "foggy" }
-    },
-    {
-      "id": "weather-marrakesh",
-      "type": "weather",
-      "city_code": "marrakesh",
-      "layout_type": "weather_widget",
-      "title": { "ar": "الطقس في مراكش", "fr": "Météo — Marrakech" },
-      "badge": "☀️ حار صافي",
-      "meta": { "temperature": "34°C", "humidity": "30%", "city": "Marrakech", "condition_icon": "sunny" }
-    },
-    {
-      "id": "weather-agadir",
-      "type": "weather",
-      "city_code": "agadir",
-      "layout_type": "weather_widget",
-      "title": { "ar": "الطقس في أكادير", "fr": "Météo — Agadir" },
-      "badge": "☀️ مشمس",
-      "meta": { "temperature": "26°C", "humidity": "60%", "city": "Agadir", "condition_icon": "sunny" }
-    },
-    {
-      "id": "weather-oujda",
-      "type": "weather",
-      "city_code": "oujda",
-      "layout_type": "weather_widget",
-      "title": { "ar": "الطقس في وجدة", "fr": "Météo — Oujda" },
-      "badge": "💨 معتدل نشط",
-      "meta": { "temperature": "28°C", "humidity": "40%", "city": "Oujda", "condition_icon": "windy" }
-    }
-  ],
-
   "holidays": [
     {
       "id": "throne-day-2026",
       "type": "holiday",
-      "layout_type": "holiday_card",
-      "title": { "ar": "عيد العرش المجيد", "fr": "Fête du Trône" },
-      "summary": { "ar": "30 يوليوز 2026 — عطلة رسمية وطنية في كافة أنحاء المملكة.", "fr": "30 juillet 2026 — Fête nationale." },
-      "badge": { "ar": "عطلة وطنية", "fr": "National" },
-      "display_time": "30 يوليوز"
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "image_url": "",
+      "title": {
+        "ar": "عيد العرش",
+        "fr": "Fête du Trône"
+      },
+      "subtitle": {
+        "ar": "مناسبة وطنية رسمية",
+        "fr": "Fête nationale officielle"
+      },
+      "summary": {
+        "ar": "30 يوليوز 2026 — مناسبة وطنية رسمية.",
+        "fr": "30 juillet 2026 — fête nationale officielle."
+      },
+      "description": {
+        "ar": "عيد وطني رسمي يحتفى به سنويا يوم 30 يوليوز.",
+        "fr": "Fête nationale officielle célébrée chaque année le 30 juillet."
+      },
+      "badge": {
+        "ar": "وطني",
+        "fr": "National"
+      },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
+      "published_at": "2026-07-30T00:00:00+01:00",
+      "display_time": "30 يوليوز",
+      "display_time_i18n": {
+        "ar": "30 يوليوز",
+        "fr": "30 juillet"
+      },
+      "status": "scheduled",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "عرض التقويم",
+          "fr": "Voir calendrier"
+        },
+        "url": "marocpulse://holidays/throne-day-2026"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "holiday_date": "2026-07-30T00:00:00+01:00",
+        "category": "national",
+        "is_paid_holiday": true,
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#F3D06B",
+        "glass_intensity": 45,
+        "show_countdown": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-30T00:00:00+01:00",
+      "display_time_localized": {
+        "ar": "30 يوليوز",
+        "fr": "30 juillet"
+      }
+    },
+    {
+      "id": "oued-eddahab-2026",
+      "type": "holiday",
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "title": {
+        "ar": "ذكرى استرجاع وادي الذهب",
+        "fr": "Oued Ed-Dahab"
+      },
+      "summary": {
+        "ar": "ذكرى استرجاع وادي الذهب — مناسبة national ضمن التقويم المغربي.",
+        "fr": "Oued Ed-Dahab — événement national du calendrier marocain."
+      },
+      "badge": {
+        "ar": "national",
+        "fr": "national"
+      },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
+      "source_published_at": "2026-08-14T00:00:00+01:00",
+      "published_at": "2026-08-14T00:00:00+01:00",
+      "display_time": "2026-08-14",
+      "display_time_localized": {
+        "ar": "2026-08-14",
+        "fr": "2026-08-14"
+      },
+      "status": "scheduled",
+      "meta": {
+        "holiday_date": "2026-08-14T00:00:00+01:00",
+        "category": "national",
+        "is_paid_holiday": true
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.mmsp.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "revolution-king-people-2026",
+      "type": "holiday",
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "title": {
+        "ar": "ثورة الملك والشعب",
+        "fr": "Révolution du Roi et du Peuple"
+      },
+      "summary": {
+        "ar": "ثورة الملك والشعب — مناسبة national ضمن التقويم المغربي.",
+        "fr": "Révolution du Roi et du Peuple — événement national du calendrier marocain."
+      },
+      "badge": {
+        "ar": "national",
+        "fr": "national"
+      },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
+      "source_published_at": "2026-08-20T00:00:00+01:00",
+      "published_at": "2026-08-20T00:00:00+01:00",
+      "display_time": "2026-08-20",
+      "display_time_localized": {
+        "ar": "2026-08-20",
+        "fr": "2026-08-20"
+      },
+      "status": "scheduled",
+      "meta": {
+        "holiday_date": "2026-08-20T00:00:00+01:00",
+        "category": "national",
+        "is_paid_holiday": true
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.mmsp.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "green-march-2026",
+      "type": "holiday",
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "title": {
+        "ar": "المسيرة الخضراء",
+        "fr": "Marche Verte"
+      },
+      "summary": {
+        "ar": "المسيرة الخضراء — مناسبة national ضمن التقويم المغربي.",
+        "fr": "Marche Verte — événement national du calendrier marocain."
+      },
+      "badge": {
+        "ar": "national",
+        "fr": "national"
+      },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
+      "source_published_at": "2026-11-06T00:00:00+01:00",
+      "published_at": "2026-11-06T00:00:00+01:00",
+      "display_time": "2026-11-06",
+      "display_time_localized": {
+        "ar": "2026-11-06",
+        "fr": "2026-11-06"
+      },
+      "status": "scheduled",
+      "meta": {
+        "holiday_date": "2026-11-06T00:00:00+01:00",
+        "category": "national",
+        "is_paid_holiday": true
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.mmsp.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "independence-day-2026",
+      "type": "holiday",
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "title": {
+        "ar": "عيد الاستقلال",
+        "fr": "Fête de l’Indépendance"
+      },
+      "summary": {
+        "ar": "عيد الاستقلال — مناسبة national ضمن التقويم المغربي.",
+        "fr": "Fête de l’Indépendance — événement national du calendrier marocain."
+      },
+      "badge": {
+        "ar": "national",
+        "fr": "national"
+      },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
+      "source_published_at": "2026-11-18T00:00:00+01:00",
+      "published_at": "2026-11-18T00:00:00+01:00",
+      "display_time": "2026-11-18",
+      "display_time_localized": {
+        "ar": "2026-11-18",
+        "fr": "2026-11-18"
+      },
+      "status": "scheduled",
+      "meta": {
+        "holiday_date": "2026-11-18T00:00:00+01:00",
+        "category": "national",
+        "is_paid_holiday": true
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.mmsp.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "mawlid-2026",
+      "type": "holiday",
+      "layout_type": "holiday_countdown_card",
+      "icon_name": "calendar-outline",
+      "title": {
+        "ar": "عيد المولد النبوي",
+        "fr": "Mawlid"
+      },
+      "summary": {
+        "ar": "عيد المولد النبوي — مناسبة religious_estimated ضمن التقويم المغربي.",
+        "fr": "Mawlid — événement religious_estimated du calendrier marocain."
+      },
+      "badge": {
+        "ar": "religious_estimated",
+        "fr": "religious_estimated"
+      },
+      "source": "Moroccan Official Calendar",
+      "source_url": "https://www.mmsp.gov.ma/",
+      "source_published_at": "2026-08-25T00:00:00+01:00",
+      "published_at": "2026-08-25T00:00:00+01:00",
+      "display_time": "2026-08-25",
+      "display_time_localized": {
+        "ar": "2026-08-25",
+        "fr": "2026-08-25"
+      },
+      "status": "scheduled",
+      "meta": {
+        "holiday_date": "2026-08-25T00:00:00+01:00",
+        "category": "religious_estimated",
+        "is_paid_holiday": false
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.mmsp.gov.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    }
+  ],
+  "world_clock": [
+    {
+      "id": "clock-morocco",
+      "type": "clock",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "clock_primary_card",
+      "icon_name": "time-outline",
+      "image_url": "",
+      "title": {
+        "ar": "المغرب — GMT+1",
+        "fr": "Maroc — GMT+1"
+      },
+      "subtitle": {
+        "ar": "التوقيت الرسمي للمملكة",
+        "fr": "Heure officielle du Royaume"
+      },
+      "summary": {
+        "ar": "التوقيت الرسمي للمملكة المغربية مع إمكانية تغيير موسمي خلال رمضان.",
+        "fr": "Heure officielle du Royaume du Maroc avec ajustement saisonnier possible."
+      },
+      "description": {
+        "ar": "يعرض هذا العنصر التوقيت الرسمي للمغرب والمنطقة الزمنية Africa/Casablanca.",
+        "fr": "Cet élément affiche l’heure officielle du Maroc et le fuseau Africa/Casablanca."
+      },
+      "badge": {
+        "ar": "🇲🇦",
+        "fr": "🇲🇦"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "GMT+1",
+      "display_time_i18n": {
+        "ar": "GMT+1",
+        "fr": "GMT+1"
+      },
+      "status": "live",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "فتح الساعة",
+          "fr": "Ouvrir horloge"
+        },
+        "url": "marocpulse://world_clock/morocco"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "timezone": "Africa/Casablanca",
+        "offset": "GMT+1",
+        "country": "Morocco",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_analog_clock": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "display_time_localized": {
+        "ar": "GMT+1",
+        "fr": "GMT+1"
+      }
+    },
+    {
+      "id": "clock-paris",
+      "type": "clock",
+      "is_visible": true,
+      "priority_weight": 90,
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "image_url": "",
+      "title": {
+        "ar": "باريس",
+        "fr": "Paris"
+      },
+      "subtitle": {
+        "ar": "توقيت فرنسا",
+        "fr": "Heure de France"
+      },
+      "summary": {
+        "ar": "توقيت مدينة باريس للجالية المغربية.",
+        "fr": "Heure de Paris pour la diaspora marocaine."
+      },
+      "description": {
+        "ar": "عنصر توقيت خاص بمدينة باريس ضمن شبكة المقارنة الزمنية.",
+        "fr": "Élément horaire pour Paris dans la grille de comparaison mondiale."
+      },
+      "badge": {
+        "ar": "🇫🇷",
+        "fr": "🇫🇷"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "Europe/Paris",
+      "display_time_i18n": {
+        "ar": "Europe/Paris",
+        "fr": "Europe/Paris"
+      },
+      "status": "live",
+      "primary_action": {
+        "type": "navigate_internal",
+        "label": {
+          "ar": "فتح الساعة",
+          "fr": "Ouvrir horloge"
+        },
+        "url": "marocpulse://world_clock/paris"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "timezone": "Europe/Paris",
+        "country": "France",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "medium",
+        "accent_color": "#F3D06B",
+        "glass_intensity": 45,
+        "show_analog_clock": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "display_time_localized": {
+        "ar": "Europe/Paris",
+        "fr": "Europe/Paris"
+      }
+    },
+    {
+      "id": "clock-madrid",
+      "type": "clock",
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "title": {
+        "ar": "مدريد",
+        "fr": "Madrid"
+      },
+      "summary": {
+        "ar": "توقيت مرتبط بالمغرب والجالية المغربية مع منطقة زمنية رسمية.",
+        "fr": "Heure liée au Maroc et à la diaspora avec fuseau officiel."
+      },
+      "badge": {
+        "ar": "UTC+2",
+        "fr": "UTC+2"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "UTC+2",
+      "display_time_localized": {
+        "ar": "UTC+2",
+        "fr": "UTC+2"
+      },
+      "status": "live",
+      "meta": {
+        "timezone": "Europe/Madrid",
+        "offset": "UTC+2"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.iana.org/time-zones"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "clock-london",
+      "type": "clock",
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "title": {
+        "ar": "لندن",
+        "fr": "Londres"
+      },
+      "summary": {
+        "ar": "توقيت مرتبط بالمغرب والجالية المغربية مع منطقة زمنية رسمية.",
+        "fr": "Heure liée au Maroc et à la diaspora avec fuseau officiel."
+      },
+      "badge": {
+        "ar": "UTC+1",
+        "fr": "UTC+1"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "UTC+1",
+      "display_time_localized": {
+        "ar": "UTC+1",
+        "fr": "UTC+1"
+      },
+      "status": "live",
+      "meta": {
+        "timezone": "Europe/London",
+        "offset": "UTC+1"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.iana.org/time-zones"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "clock-new-york",
+      "type": "clock",
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "title": {
+        "ar": "نيويورك",
+        "fr": "New York"
+      },
+      "summary": {
+        "ar": "توقيت مرتبط بالمغرب والجالية المغربية مع منطقة زمنية رسمية.",
+        "fr": "Heure liée au Maroc et à la diaspora avec fuseau officiel."
+      },
+      "badge": {
+        "ar": "UTC-4",
+        "fr": "UTC-4"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "UTC-4",
+      "display_time_localized": {
+        "ar": "UTC-4",
+        "fr": "UTC-4"
+      },
+      "status": "live",
+      "meta": {
+        "timezone": "America/New_York",
+        "offset": "UTC-4"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.iana.org/time-zones"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "clock-montreal",
+      "type": "clock",
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "title": {
+        "ar": "مونتريال",
+        "fr": "Montréal"
+      },
+      "summary": {
+        "ar": "توقيت مرتبط بالمغرب والجالية المغربية مع منطقة زمنية رسمية.",
+        "fr": "Heure liée au Maroc et à la diaspora avec fuseau officiel."
+      },
+      "badge": {
+        "ar": "UTC-4",
+        "fr": "UTC-4"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "UTC-4",
+      "display_time_localized": {
+        "ar": "UTC-4",
+        "fr": "UTC-4"
+      },
+      "status": "live",
+      "meta": {
+        "timezone": "America/Toronto",
+        "offset": "UTC-4"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.iana.org/time-zones"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "clock-dubai",
+      "type": "clock",
+      "layout_type": "clock_secondary_card",
+      "icon_name": "time-outline",
+      "title": {
+        "ar": "دبي",
+        "fr": "Dubaï"
+      },
+      "summary": {
+        "ar": "توقيت مرتبط بالمغرب والجالية المغربية مع منطقة زمنية رسمية.",
+        "fr": "Heure liée au Maroc et à la diaspora avec fuseau officiel."
+      },
+      "badge": {
+        "ar": "UTC+4",
+        "fr": "UTC+4"
+      },
+      "source": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones",
+      "source_published_at": "2026-07-04T12:00:00+01:00",
+      "published_at": "2026-07-04T12:00:00+01:00",
+      "display_time": "UTC+4",
+      "display_time_localized": {
+        "ar": "UTC+4",
+        "fr": "UTC+4"
+      },
+      "status": "live",
+      "meta": {
+        "timezone": "Asia/Dubai",
+        "offset": "UTC+4"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "primary_action": {
+        "type": "open_url",
+        "label": {
+          "ar": "فتح",
+          "fr": "Ouvrir"
+        },
+        "url": "https://www.iana.org/time-zones"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    }
+  ],
+  "students_hub": [
+    {
+      "id": "master-uiz-ai-2026",
+      "type": "student",
+      "is_visible": true,
+      "priority_weight": 100,
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "image_url": "",
+      "title": {
+        "ar": "ماستر الذكاء الاصطناعي وتحليل البيانات",
+        "fr": "Master Intelligence Artificielle et Data Analytics"
+      },
+      "subtitle": {
+        "ar": "جامعة ابن زهر — أكادير",
+        "fr": "Université Ibn Zohr — Agadir"
+      },
+      "summary": {
+        "ar": "إعلان ماستر جديد مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master avec lien officiel de préinscription et date limite de candidature."
+      },
+      "description": {
+        "ar": "بطاقة أكاديمية موجهة للطلاب، تتضمن التخصص، المدينة، المجال، وآخر أجل للترشيح.",
+        "fr": "Carte académique pour étudiants incluant spécialité, ville, domaine et date limite."
+      },
+      "badge": {
+        "ar": "مفتوح",
+        "fr": "Ouvert"
+      },
+      "source": "Université Ibn Zohr",
+      "source_url": "https://www.uiz.ac.ma/",
+      "published_at": "2026-07-04T09:00:00+01:00",
+      "display_time": "04 يوليوز - 09:00",
+      "display_time_i18n": {
+        "ar": "04 يوليوز - 09:00",
+        "fr": "04 juillet - 09:00"
+      },
+      "status": "open",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.uiz.ac.ma/"
+      },
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة الإعلان",
+          "fr": "Partager"
+        }
+      },
+      "meta": {
+        "city": "Agadir",
+        "field": "IT & AI",
+        "university": "Ibn Zohr",
+        "faculty": "Université Ibn Zohr",
+        "deadline": "2026-08-15T23:59:00+01:00",
+        "retention_days": 365
+      },
+      "ui": {
+        "card_size": "large",
+        "accent_color": "#19B46B",
+        "glass_intensity": 45,
+        "show_deadline_countdown": true
+      },
+      "urgency_level": "normal",
+      "source_published_at": "2026-07-04T09:00:00+01:00",
+      "display_time_localized": {
+        "ar": "04 يوليوز - 09:00",
+        "fr": "04 juillet - 09:00"
+      }
+    },
+    {
+      "id": "master-um5-law-2026",
+      "type": "student",
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "city_code": "rabat",
+      "title": {
+        "ar": "ماستر القانون العام والحكامة",
+        "fr": "Master Droit Public et Gouvernance"
+      },
+      "subtitle": {
+        "ar": "كلية العلوم القانونية والاقتصادية والاجتماعية — أكدال",
+        "fr": "FSJES Agdal"
+      },
+      "summary": {
+        "ar": "إعلان ماستر في مجال Law مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master en Law avec lien officiel et date limite."
+      },
+      "badge": {
+        "ar": "open",
+        "fr": "Open"
+      },
+      "source": "Université Mohammed V",
+      "source_url": "https://www.um5.ac.ma/",
+      "source_published_at": "2026-07-04T08:30:00+01:00",
+      "published_at": "2026-07-04T08:30:00+01:00",
+      "display_time": "2026-07-04",
+      "display_time_localized": {
+        "ar": "2026-07-04",
+        "fr": "2026-07-04"
+      },
+      "status": "open",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.um5.ac.ma/"
+      },
+      "meta": {
+        "university_name": {
+          "ar": "جامعة محمد الخامس",
+          "fr": "Université Mohammed V"
+        },
+        "faculty_name": {
+          "ar": "كلية العلوم القانونية والاقتصادية والاجتماعية — أكدال",
+          "fr": "FSJES Agdal"
+        },
+        "city_code": "rabat",
+        "field_category": "Law",
+        "application_status": "open",
+        "deadline_timestamp": "2026-08-20T23:59:00+01:00",
+        "official_apply_url": "https://www.um5.ac.ma/"
+      },
+      "is_visible": true,
+      "priority_weight": 50,
+      "image_url": "",
+      "urgency_level": "normal",
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "master-uh2c-finance-2026",
+      "type": "student",
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "city_code": "casablanca",
+      "title": {
+        "ar": "ماستر المالية وتحليل المخاطر",
+        "fr": "Master Finance et Analyse des Risques"
+      },
+      "subtitle": {
+        "ar": "كلية العلوم الاقتصادية — الدار البيضاء",
+        "fr": "FSJES Casablanca"
+      },
+      "summary": {
+        "ar": "إعلان ماستر في مجال Economics & Management مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master en Economics & Management avec lien officiel et date limite."
+      },
+      "badge": {
+        "ar": "open",
+        "fr": "Open"
+      },
+      "source": "Université Hassan II",
+      "source_url": "https://www.univh2c.ma/",
+      "source_published_at": "2026-07-03T17:45:00+01:00",
+      "published_at": "2026-07-03T17:45:00+01:00",
+      "display_time": "2026-07-03",
+      "display_time_localized": {
+        "ar": "2026-07-03",
+        "fr": "2026-07-03"
+      },
+      "status": "open",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.univh2c.ma/"
+      },
+      "meta": {
+        "university_name": {
+          "ar": "جامعة الحسن الثاني",
+          "fr": "Université Hassan II"
+        },
+        "faculty_name": {
+          "ar": "كلية العلوم الاقتصادية — الدار البيضاء",
+          "fr": "FSJES Casablanca"
+        },
+        "city_code": "casablanca",
+        "field_category": "Economics & Management",
+        "application_status": "open",
+        "deadline_timestamp": "2026-08-12T23:59:00+01:00",
+        "official_apply_url": "https://www.univh2c.ma/"
+      },
+      "is_visible": true,
+      "priority_weight": 49,
+      "image_url": "",
+      "urgency_level": "normal",
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "master-uca-bio-2026",
+      "type": "student",
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "city_code": "marrakesh",
+      "title": {
+        "ar": "ماستر التكنولوجيا الحيوية والكيمياء التطبيقية",
+        "fr": "Master Biotechnologie et Chimie Appliquée"
+      },
+      "subtitle": {
+        "ar": "كلية العلوم السملالية — مراكش",
+        "fr": "Faculté des Sciences Semlalia"
+      },
+      "summary": {
+        "ar": "إعلان ماستر في مجال Biology & Chemistry مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master en Biology & Chemistry avec lien officiel et date limite."
+      },
+      "badge": {
+        "ar": "postponed",
+        "fr": "Postponed"
+      },
+      "source": "Université Cadi Ayyad",
+      "source_url": "https://www.uca.ma/",
+      "source_published_at": "2026-07-03T12:20:00+01:00",
+      "published_at": "2026-07-03T12:20:00+01:00",
+      "display_time": "2026-07-03",
+      "display_time_localized": {
+        "ar": "2026-07-03",
+        "fr": "2026-07-03"
+      },
+      "status": "postponed",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.uca.ma/"
+      },
+      "meta": {
+        "university_name": {
+          "ar": "جامعة القاضي عياض",
+          "fr": "Université Cadi Ayyad"
+        },
+        "faculty_name": {
+          "ar": "كلية العلوم السملالية — مراكش",
+          "fr": "Faculté des Sciences Semlalia"
+        },
+        "city_code": "marrakesh",
+        "field_category": "Biology & Chemistry",
+        "application_status": "postponed",
+        "deadline_timestamp": "2026-09-01T23:59:00+01:00",
+        "official_apply_url": "https://www.uca.ma/"
+      },
+      "is_visible": true,
+      "priority_weight": 48,
+      "image_url": "",
+      "urgency_level": "normal",
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "master-uae-logistics-2026",
+      "type": "student",
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "city_code": "tetouan",
+      "title": {
+        "ar": "ماستر اللوجستيك والتجارة الدولية",
+        "fr": "Master Logistique et Commerce International"
+      },
+      "subtitle": {
+        "ar": "كلية متعددة التخصصات — تطوان",
+        "fr": "Faculté Polydisciplinaire — Tétouan"
+      },
+      "summary": {
+        "ar": "إعلان ماستر في مجال Economics & Management مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master en Economics & Management avec lien officiel et date limite."
+      },
+      "badge": {
+        "ar": "open",
+        "fr": "Open"
+      },
+      "source": "Université Abdelmalek Essaâdi",
+      "source_url": "https://www.uae.ac.ma/",
+      "source_published_at": "2026-07-02T16:10:00+01:00",
+      "published_at": "2026-07-02T16:10:00+01:00",
+      "display_time": "2026-07-02",
+      "display_time_localized": {
+        "ar": "2026-07-02",
+        "fr": "2026-07-02"
+      },
+      "status": "open",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.uae.ac.ma/"
+      },
+      "meta": {
+        "university_name": {
+          "ar": "جامعة عبد المالك السعدي",
+          "fr": "Université Abdelmalek Essaâdi"
+        },
+        "faculty_name": {
+          "ar": "كلية متعددة التخصصات — تطوان",
+          "fr": "Faculté Polydisciplinaire — Tétouan"
+        },
+        "city_code": "tetouan",
+        "field_category": "Economics & Management",
+        "application_status": "open",
+        "deadline_timestamp": "2026-08-25T23:59:00+01:00",
+        "official_apply_url": "https://www.uae.ac.ma/"
+      },
+      "is_visible": true,
+      "priority_weight": 47,
+      "image_url": "",
+      "urgency_level": "normal",
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    },
+    {
+      "id": "master-ump-cyber-2026",
+      "type": "student",
+      "layout_type": "master_application_card",
+      "icon_name": "school-outline",
+      "city_code": "oujda",
+      "title": {
+        "ar": "ماستر الأمن السيبراني والأنظمة الذكية",
+        "fr": "Master Cybersécurité et Systèmes Intelligents"
+      },
+      "subtitle": {
+        "ar": "المدرسة الوطنية للعلوم التطبيقية — وجدة",
+        "fr": "ENSA Oujda"
+      },
+      "summary": {
+        "ar": "إعلان ماستر في مجال IT & AI مع رابط التسجيل الرسمي وآخر أجل للترشيح.",
+        "fr": "Ouverture de Master en IT & AI avec lien officiel et date limite."
+      },
+      "badge": {
+        "ar": "closed",
+        "fr": "Closed"
+      },
+      "source": "Université Mohammed Premier",
+      "source_url": "https://www.ump.ma/",
+      "source_published_at": "2026-07-01T10:05:00+01:00",
+      "published_at": "2026-07-01T10:05:00+01:00",
+      "display_time": "2026-07-01",
+      "display_time_localized": {
+        "ar": "2026-07-01",
+        "fr": "2026-07-01"
+      },
+      "status": "closed",
+      "primary_action": {
+        "type": "apply",
+        "label": {
+          "ar": "تسجيل",
+          "fr": "Postuler"
+        },
+        "url": "https://www.ump.ma/"
+      },
+      "meta": {
+        "university_name": {
+          "ar": "جامعة محمد الأول",
+          "fr": "Université Mohammed Premier"
+        },
+        "faculty_name": {
+          "ar": "المدرسة الوطنية للعلوم التطبيقية — وجدة",
+          "fr": "ENSA Oujda"
+        },
+        "city_code": "oujda",
+        "field_category": "IT & AI",
+        "application_status": "closed",
+        "deadline_timestamp": "2026-07-20T23:59:00+01:00",
+        "official_apply_url": "https://www.ump.ma/"
+      },
+      "is_visible": true,
+      "priority_weight": 46,
+      "image_url": "",
+      "urgency_level": "normal",
+      "secondary_action": {
+        "type": "share",
+        "label": {
+          "ar": "مشاركة",
+          "fr": "Partager"
+        }
+      },
+      "ui": {
+        "glass_intensity": 45,
+        "accent_color": "#19B46B"
+      }
+    }
+  ],
+  "schema_version": "2.0.0",
+  "generated_at": "2026-07-04T14:30:00+01:00",
+  "supported_locales": [
+    "ar",
+    "fr"
+  ],
+  "city_index": [
+    {
+      "city_code": "rabat",
+      "label": {
+        "ar": "الرباط",
+        "fr": "Rabat"
+      },
+      "coordinates": {
+        "lat": 34.0209,
+        "lng": -6.8416
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 100
+    },
+    {
+      "city_code": "casablanca",
+      "label": {
+        "ar": "الدار البيضاء",
+        "fr": "Casablanca"
+      },
+      "coordinates": {
+        "lat": 33.5731,
+        "lng": -7.5898
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 99
+    },
+    {
+      "city_code": "marrakesh",
+      "label": {
+        "ar": "مراكش",
+        "fr": "Marrakech"
+      },
+      "coordinates": {
+        "lat": 31.6295,
+        "lng": -7.9811
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 98
+    },
+    {
+      "city_code": "agadir",
+      "label": {
+        "ar": "أكادير",
+        "fr": "Agadir"
+      },
+      "coordinates": {
+        "lat": 30.4278,
+        "lng": -9.5981
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 97
+    },
+    {
+      "city_code": "oujda",
+      "label": {
+        "ar": "وجدة",
+        "fr": "Oujda"
+      },
+      "coordinates": {
+        "lat": 34.6814,
+        "lng": -1.9086
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 96
+    },
+    {
+      "city_code": "dakhla",
+      "label": {
+        "ar": "الداخلة",
+        "fr": "Dakhla"
+      },
+      "coordinates": {
+        "lat": 23.6848,
+        "lng": -15.957
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 95
+    },
+    {
+      "city_code": "tangier",
+      "label": {
+        "ar": "طنجة",
+        "fr": "Tanger"
+      },
+      "coordinates": {
+        "lat": 35.7595,
+        "lng": -5.834
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 94
+    },
+    {
+      "city_code": "fes",
+      "label": {
+        "ar": "فاس",
+        "fr": "Fès"
+      },
+      "coordinates": {
+        "lat": 34.0181,
+        "lng": -5.0078
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 93
+    },
+    {
+      "city_code": "taroudant",
+      "label": {
+        "ar": "تارودانت",
+        "fr": "Taroudant"
+      },
+      "coordinates": {
+        "lat": 30.4703,
+        "lng": -8.8769
+      },
+      "timezone": "Africa/Casablanca",
+      "is_visible": true,
+      "priority_weight": 92
+    }
+  ],
+  "feature_flags": {
+    "server_driven_layouts": true,
+    "city_filtering": true,
+    "strict_source_timestamps": true,
+    "master_radar": true,
+    "weather_by_city": true,
+    "prayer_times_by_city": true,
+    "sports_live_cards": true
+  },
+  "tabs": [
+    {
+      "id": "home",
+      "route": "/",
+      "position": 1,
+      "icon_name": "newspaper",
+      "is_visible": true,
+      "label": {
+        "ar": "نبض المغرب",
+        "fr": "Maroc Pulse"
+      }
+    },
+    {
+      "id": "services",
+      "route": "/services",
+      "position": 2,
+      "icon_name": "shield-alert",
+      "is_visible": true,
+      "label": {
+        "ar": "الخدمات",
+        "fr": "Services"
+      }
+    },
+    {
+      "id": "matches",
+      "route": "/matches",
+      "position": 3,
+      "icon_name": "trophy",
+      "is_visible": true,
+      "label": {
+        "ar": "أسود الأطلس",
+        "fr": "Atlas Lions"
+      }
+    },
+    {
+      "id": "students_hub",
+      "route": "/students",
+      "position": 4,
+      "icon_name": "graduation-cap",
+      "is_visible": true,
+      "label": {
+        "ar": "رادار الماستر",
+        "fr": "Masters"
+      }
+    },
+    {
+      "id": "world_clock",
+      "route": "/clock",
+      "position": 5,
+      "icon_name": "clock-3",
+      "is_visible": true,
+      "label": {
+        "ar": "التوقيت",
+        "fr": "Temps"
+      }
+    },
+    {
+      "id": "holidays",
+      "route": "/holidays",
+      "position": 6,
+      "icon_name": "calendar-days",
+      "is_visible": true,
+      "label": {
+        "ar": "العطل",
+        "fr": "Calendrier"
+      }
     }
   ]
 }
